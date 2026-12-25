@@ -853,6 +853,37 @@ que resuelva esa misma necesidad con la misma madurez. Lo que se
 reutiliza es la decisión —esto ya está resuelto, no lo escribo—, no el
 paquete concreto.
 
+### Kits visuales de landing: referencia, no base
+
+Hay una tercera familia que no es ni primitivos ni librerías
+especializadas: kits de componentes con diseño y efectos incluidos,
+pensados para landings y webs de producto —ejemplos de su época,
+diciembre de 2026: Magic UI, React Bits, Aceternity UI, Motion
+Primitives, Animate UI, Cult UI—. Son la fuente de buena parte del
+slop que este documento combate: degradados morados, partículas,
+tarjetas 3D y texto que se anima solo. Que el efecto venga de una
+librería no lo justifica; la regla sigue siendo que cada elemento se
+gane su sitio.
+
+- **Haz:** úsalos, como mucho, de catálogo de referencias: guarda los
+  elementos concretos que te gusten de webs reales —una navegación,
+  un botón, una forma de mostrar el producto— en una biblioteca
+  propia de referencias, y pide al agente que adapte esa idea a tu
+  stack, tu estructura y tu estilo, reutilizando tus componentes.
+  En una landing cuyo trabajo es impresionar, un efecto puntual
+  puede ganarse su sitio; en una herramienta o un panel, casi nunca.
+- **Evita:** instalar el kit como base de la interfaz o copiar el
+  componente tal cual con su cara de demo. El resultado se reconoce
+  al instante: no parece diseñado para tu producto, parece la
+  plantilla de moda de ese año. Y ojo con las licencias: parte de
+  estos kits vende plantillas y componentes premium, así que copiar
+  código sin comprobar la licencia es un problema legal, no solo
+  estético.
+- **Prueba:** si quitas el efecto y la página comunica lo mismo, el
+  efecto sobraba. Si lo dejas, que sea porque resuelve algo —guiar
+  la mirada, mostrar el producto— y que se vea como tu interfaz, no
+  como la demo del kit.
+
 ### Movimiento y animación: también se reutiliza
 
 La tercera parte pide detalles de movimiento (origen de la animación,
