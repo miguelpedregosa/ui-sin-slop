@@ -625,6 +625,56 @@ mandaban borrar.
 - **Prueba:** espera el primer tooltip y recorre la barra: los demás
   siguen al cursor sin espera; al salir y volver, el retardo regresa.
 
+## Auditar una interfaz existente antes de tocarla
+
+Las reglas anteriores dicen qué está mal. Esto dice en qué orden se
+arregla una aplicación que ya funciona pero parece generada por IA.
+Pedir «hazla más bonita» sin este proceso produce lo contrario: más
+tarjetas, más degradados, más sombras, más iconos y más texto.
+
+1. **Inspecciona antes de editar.** Recorre la aplicación entera, no
+   solo la pantalla visible: rutas, componentes compartidos, sistema
+   de diseño y librería que ya usa. Captura las vistas principales en
+   móvil y escritorio, con sus estados de carga, vacío, con datos,
+   error y deshabilitado. No rediseñes todavía.
+2. **Audita y clasifica el slop.** Lista lo que sobra por tipo:
+   tarjetas innecesarias o anidadas, badges e iconos sin función,
+   degradados/sombras/radios inconsistentes, texto promocional y
+   microcopia genérica, acciones compitiendo, jerarquía débil,
+   espaciado y tipografía sin escala, controles duplicados y patrones
+   de dashboard o landing genéricos que no encajan con este producto.
+3. **Define una dirección, no diez.** La personalidad sale del
+   producto, sus usuarios y su contenido —editorial, técnica,
+   minimalista, cálida, densa—, no de la plantilla de moda. Una
+   familia tipográfica principal, paleta limitada con el acento
+   reservado a acciones y estados, escala de espaciado única. Que
+   ninguna página parezca diseñada por separado.
+4. **Simplifica la estructura.** Fuera secciones, contenedores y
+   controles que no ayuden a completar la tarea. Agrupa por
+   proximidad, títulos o divisores antes que por tarjetas. Una acción
+   principal por vista; las secundarias, a menú o con menos peso.
+   Primero lo necesario para decidir; el detalle, después.
+5. **Jerarquía antes que decoración.** Qué se mira primero, segundo y
+   tercero se resuelve con tamaño, peso, contraste y posición, no con
+   color ni adornos. El contenido es la interfaz; el contenedor no
+   compite con él. El espacio en blanco crea estructura, no rellena.
+6. **Si el rediseño es mayor, presenta opciones antes de
+   implementarlo.** Dos o tres direcciones con sus ventajas y
+   contrapartidas, y espera la elección. Las mejoras pequeñas y
+   claramente justificadas sí se hacen sin preguntar. Critica tu
+   propio diseño antes de presentarlo y haz una segunda pasada de
+   simplificación.
+7. **Implementa sin romper.** Cambios incrementales, corrigiendo los
+   componentes compartidos en su origen. Al borrar UI, borra también
+   sus estilos, imports, estado y lógica huérfanos, comprobando que
+   no quedan consumidores. No toques contratos de API, esquemas,
+   autenticación ni permisos por un cambio visual.
+8. **Verifica contra el antes.** Compara capturas de antes y después
+   en móvil y escritorio, prueba cada botón, menú, formulario y
+   filtro afectado y confirma que no se ha perdido funcionalidad ni
+   contenido necesario. Entrega el resumen de qué se eliminó, qué
+   cambió y por qué.
+
 ## Orden de aplicación
 
 Al crear o revisar una pantalla, trabaja en este orden:
