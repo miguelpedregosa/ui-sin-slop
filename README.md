@@ -18,12 +18,11 @@ explícitas que un agente puede seguir.
 ## Cómo usarlo en un proyecto
 
 Añade una línea al fichero de instrucciones de tu agente
-(`AGENTS.md`, `CLAUDE.md` o equivalente), sustituyendo `USUARIO` por
-tu usuario de GitHub:
+(`AGENTS.md`, `CLAUDE.md` o equivalente):
 
 ```markdown
 Antes de crear o revisar cualquier interfaz, lee y aplica:
-https://raw.githubusercontent.com/USUARIO/ui-sin-slop/main/reglas-ui-sin-slop.md
+https://raw.githubusercontent.com/miguelpedregosa/ui-sin-slop/main/reglas-ui-sin-slop.md
 ```
 
 Así el agente lee siempre la última versión, sin copias que se queden
