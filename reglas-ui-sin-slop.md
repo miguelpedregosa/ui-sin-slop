@@ -675,6 +675,57 @@ tarjetas, más degradados, más sombras, más iconos y más texto.
    contenido necesario. Entrega el resumen de qué se eliminó, qué
    cambió y por qué.
 
+## Una referencia de diseño y tokens, no valores a ojo
+
+Corregir alineaciones, espaciados y botones uno a uno, pantalla a
+pantalla, es perseguir síntomas: sin un sistema detrás, cada página
+nueva vuelve a inventar sus medidas y el agente las rellena a ojo.
+Los grandes sistemas de diseño ya publicaron su criterio —cuadrícula,
+escala de espaciado, alineación, jerarquía tipográfica y de color,
+elevación, espacio en blanco, breakpoints—: úsalo de referencia en
+vez de reinventarlo.
+
+- **Haz:** elige **una** especificación oficial adecuada al tipo de
+  producto y úsala como referencia de criterio, no como plantilla
+  visual. Ejemplos de su época (diciembre de 2026): Apple Human
+  Interface Guidelines, Google Material Design 3, Microsoft Fluent
+  2, IBM Carbon, Atlassian Design System, Ant Design. Destila lo
+  elegido en un `DESIGN.md` en la raíz del proyecto con los design
+  tokens clave —color, espaciado, radios, tipografía, sombras,
+  tamaños de componente— y léelo antes de crear o modificar páginas.
+  Es el formato que se está imponiendo para esto (en su época,
+  diciembre de 2026: especificación abierta de Google Labs, aún en
+  alfa, tokens en YAML más prosa que explica cuándo usar cada uno,
+  con CLI para validarlo; el equivalente en diseño de `AGENTS.md`).
+  Si el proyecto ya tiene uno, es la fuente de verdad visual: no
+  crees otro sistema paralelo en un fichero distinto.
+  En un proyecto existente, los tokens salen de su identidad actual
+  y la referencia solo ordena el sistema: no importes la cara de
+  Material ni de Carbon encima de un producto que ya tiene la suya.
+- **Evita:** valores arbitrarios fuera de la escala —un `margin: 13px`
+  aquí, un radio de 7px allá, un tamaño de fuente que no está en la
+  escala—. Cada valor suelto es una decisión que nadie tomó y que la
+  siguiente pantalla copiará mal. Tampoco mezcles criterios de
+  varios sistemas a la vez: dos sistemas en conflicto producen
+  exactamente la inconsistencia que se quería evitar. Y no pidas al
+  agente que «lea» seis sistemas completos: elige uno y destílalo.
+- **Prueba:** busca en el código valores de espaciado, radio, fuente
+  y sombra que no vengan de los tokens. Si aparecen, o entran en la
+  escala con motivo o se corrigen al valor de la escala más cercano.
+  Una pantalla nueva se construye solo con tokens existentes; si
+  necesita uno nuevo, se añade al `DESIGN.md` con su razón, no se
+  improvisa en el componente.
+- **Documento vivo:** el `DESIGN.md` se actualiza en el mismo cambio
+  que toca el diseño, no después. Todo rediseño, restyling o ajuste
+  de tokens que se implemente deja el documento reflejando el estado
+  nuevo —valores, razones y qué se descartó— antes de dar el trabajo
+  por entregado. Un `DESIGN.md` obsoleto es peor que no tenerlo: el
+  siguiente agente lo leerá como fuente de verdad y deshará el
+  rediseño volviendo a los valores viejos. Si al trabajar detectas
+  que el documento ya no coincide con la interfaz real, dilo y
+  propón la actualización en ese momento; no sigas construyendo
+  sobre una referencia que sabes que miente.
+
 ## Orden de aplicación
 
 Al crear o revisar una pantalla, trabaja en este orden:
