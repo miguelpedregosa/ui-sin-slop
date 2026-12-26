@@ -693,6 +693,12 @@ vez de reinventarlo.
   elegido en un `DESIGN.md` en la raíz del proyecto con los design
   tokens clave —color, espaciado, radios, tipografía, sombras,
   tamaños de componente— y léelo antes de crear o modificar páginas.
+  Es el formato que se está imponiendo para esto (en su época,
+  diciembre de 2026: especificación abierta de Google Labs, aún en
+  alfa, tokens en YAML más prosa que explica cuándo usar cada uno,
+  con CLI para validarlo; el equivalente en diseño de `AGENTS.md`).
+  Si el proyecto ya tiene uno, es la fuente de verdad visual: no
+  crees otro sistema paralelo en un fichero distinto.
   En un proyecto existente, los tokens salen de su identidad actual
   y la referencia solo ordena el sistema: no importes la cara de
   Material ni de Carbon encima de un producto que ya tiene la suya.
