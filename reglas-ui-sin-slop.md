@@ -625,6 +625,99 @@ mandaban borrar.
 - **Prueba:** espera el primer tooltip y recorre la barra: los demás
   siguen al cursor sin espera; al salir y volver, el retardo regresa.
 
+### Detalles añadidos después (de «17 more UI details», @the_luckforest)
+
+### 26. Errores pacientes (patient error messages)
+
+- **Haz:** en un formulario, espera a que la persona salga del campo
+  (o intente enviar) para mostrar el error. Mientras escribe, el
+  campo aún no está mal: está a medias.
+- **Evita:** marcar en rojo y gritar «email no válido» en la segunda
+  letra. El error prematuro castiga por obedecer.
+- **Prueba:** escribe un email despacio: ningún error hasta salir
+  del campo; al volver y corregirlo, el error desaparece en cuanto
+  el valor es válido, sin esperar a salir otra vez.
+
+### 27. Acepta cualquier formato (accept any format)
+
+- **Haz:** en campos con formato —teléfono, tarjeta, IBAN, código—
+  acepta espacios, guiones y paréntesis tal como se teclean o se
+  pegan, y limpia el formato al validar y guardar. Muestra los
+  números largos agrupados (16 dígitos en grupos de cuatro) para
+  poder revisarlos de un vistazo.
+- **Evita:** rechazar un número correcto por llevar espacios, u
+  obligar a teclearlo en el formato exacto que espera el backend.
+  El formato es problema de la máquina, no de la persona.
+- **Prueba:** pega el número con espacios y guiones de un correo:
+  entra, se valida y se muestra agrupado sin que hayas tocado nada.
+
+### 28. Estado dentro del botón (status in the button)
+
+- **Haz:** al guardar o enviar, el propio botón muestra el estado:
+  «Guardando…», luego «Guardado» un instante, y vuelve a su texto.
+  El feedback vive donde estaba la mirada y el dedo.
+- **Evita:** un toast en la esquina contraria como única confirmación
+  de la acción que acabas de hacer, o bloquear la pantalla entera
+  por un guardado de medio segundo.
+- **Prueba:** guarda con red lenta: el botón cuenta qué pasa sin
+  que muevas la vista; si falla, el botón vuelve y el error se
+  explica junto a él.
+
+### 29. Alineación óptica (optical alignment)
+
+- **Haz:** centra los iconos a ojo, no solo a regla: un triángulo de
+  play, una flecha o un icono asimétrico se desplazan uno o dos
+  píxeles hasta que *parecen* centrados dentro de su botón o círculo.
+- **Evita:** dar por bueno el centrado matemático cuando el ojo ve
+  el icono caído a un lado. La geometría manda en el código; la
+  percepción manda en la pantalla.
+- **Prueba:** mira el botón sin medir: si tu ojo tropieza, se mueve
+  el icono, no se discute con el ojo.
+
+### 30. Titulares equilibrados (balanced headlines)
+
+- **Haz:** reparte las líneas de un titular para que ninguna quede
+  con una sola palabra huérfana (`text-wrap: balance` donde la
+  plataforma lo resuelva). Lo mismo para descripciones cortas
+  (`text-wrap: pretty` contra huérfanas al final del párrafo).
+- **Evita:** el titular de tres líneas con «ahora.» solo en la
+  tercera, que se lee como un descuido aunque el texto sea bueno.
+- **Prueba:** estrecha la ventana poco a poco: el titular se
+  reparte sin dejar palabras sueltas en ninguna anchura.
+
+### 31. Desvanecido al borde (fade at the edge)
+
+- **Haz:** en listas o carruseles con más contenido fuera de vista,
+  desvanece el borde por donde continúa: es la señal de «hay más»
+  sin flechas ni texto.
+- **Evita:** cortar la lista a ras con un elemento entero, que se
+  lee como «esto es todo», o añadir un «desliza →» de depuración.
+- **Prueba:** sin tocar nada se entiende que la lista sigue; al
+  llegar al final, el desvanecido desaparece.
+
+### 32. Imagen borrosa que se afina (blurry to sharp)
+
+- **Haz:** mientras una imagen carga, muestra su versión borrosa o
+  un fondo de su color dominante en el hueco exacto que ocupará, y
+  afínala al llegar. El hueco reservado ya lo pide la regla 7; esto
+  evita además el fogonazo blanco.
+- **Evita:** huecos blancos que parpadean y luego empujan el texto,
+  o spinners sobre cada foto de una galería.
+- **Prueba:** con red lenta, la página se lee entera con las
+  imágenes aún borrosas y nada se mueve cuando se afinan.
+
+### 33. Botón que se hunde (button press)
+
+- **Haz:** al pulsar, el botón se encoge ligeramente (escala en
+  torno a 0,97) mientras está presionado y vuelve al soltar. Es la
+  respuesta física que confirma el toque antes que cualquier
+  resultado.
+- **Evita:** botones que no reaccionan hasta que llega la respuesta,
+  que invitan al doble clic, y hundimientos exagerados de juguete.
+- **Prueba:** mantén pulsado: se nota el hundimiento; suelta fuera
+  del botón: vuelve sin disparar la acción. Respeta
+  `prefers-reduced-motion` como el resto del pulido.
+
 ## Auditar una interfaz existente antes de tocarla
 
 Las reglas anteriores dicen qué está mal. Esto dice en qué orden se
