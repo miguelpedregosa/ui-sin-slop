@@ -912,6 +912,19 @@ existen en el camino feliz.
   tras mirarlas. Si no pudiste abrirla, dilo explícitamente en vez
   de entregar como verificado lo que no se ha visto.
 
+Y antes de escribir el código, el problema simétrico: el agente
+tiende a generar patrones web antiguos porque es lo que más abunda en
+sus datos de entrenamiento —soluciones heredadas para cosas que la
+plataforma ya resuelve—. Contrástalo con la guía oficial vigente de
+la plataforma y sus objetivos de compatibilidad (en su época,
+diciembre de 2026: Modern Web Guidance, de Chrome for Developers,
+con guías revisadas, Baseline y reglas de accesibilidad para agentes
+de programación, complementaria a DevTools). La plataforma ya trae
+resueltos diálogo, popover, acordeón o transiciones de vista en
+muchos casos: antes de importar o escribir un componente, comprueba
+si el navegador ya lo hace y si el soporte entra en tu objetivo de
+compatibilidad.
+
 ### Atemporalidad: los nombres caducan, el criterio no
 
 > **Los nombres citados en este anexo son ejemplos de una época.**
