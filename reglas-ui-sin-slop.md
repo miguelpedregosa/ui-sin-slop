@@ -675,6 +675,41 @@ tarjetas, más degradados, más sombras, más iconos y más texto.
    contenido necesario. Entrega el resumen de qué se eliminó, qué
    cambió y por qué.
 
+## Una referencia de diseño y tokens, no valores a ojo
+
+Corregir alineaciones, espaciados y botones uno a uno, pantalla a
+pantalla, es perseguir síntomas: sin un sistema detrás, cada página
+nueva vuelve a inventar sus medidas y el agente las rellena a ojo.
+Los grandes sistemas de diseño ya publicaron su criterio —cuadrícula,
+escala de espaciado, alineación, jerarquía tipográfica y de color,
+elevación, espacio en blanco, breakpoints—: úsalo de referencia en
+vez de reinventarlo.
+
+- **Haz:** elige **una** especificación oficial adecuada al tipo de
+  producto y úsala como referencia de criterio, no como plantilla
+  visual. Ejemplos de su época (diciembre de 2026): Apple Human
+  Interface Guidelines, Google Material Design 3, Microsoft Fluent
+  2, IBM Carbon, Atlassian Design System, Ant Design. Destila lo
+  elegido en un `DESIGN.md` en la raíz del proyecto con los design
+  tokens clave —color, espaciado, radios, tipografía, sombras,
+  tamaños de componente— y léelo antes de crear o modificar páginas.
+  En un proyecto existente, los tokens salen de su identidad actual
+  y la referencia solo ordena el sistema: no importes la cara de
+  Material ni de Carbon encima de un producto que ya tiene la suya.
+- **Evita:** valores arbitrarios fuera de la escala —un `margin: 13px`
+  aquí, un radio de 7px allá, un tamaño de fuente que no está en la
+  escala—. Cada valor suelto es una decisión que nadie tomó y que la
+  siguiente pantalla copiará mal. Tampoco mezcles criterios de
+  varios sistemas a la vez: dos sistemas en conflicto producen
+  exactamente la inconsistencia que se quería evitar. Y no pidas al
+  agente que «lea» seis sistemas completos: elige uno y destílalo.
+- **Prueba:** busca en el código valores de espaciado, radio, fuente
+  y sombra que no vengan de los tokens. Si aparecen, o entran en la
+  escala con motivo o se corrigen al valor de la escala más cercano.
+  Una pantalla nueva se construye solo con tokens existentes; si
+  necesita uno nuevo, se añade al `DESIGN.md` con su razón, no se
+  improvisa en el componente.
+
 ## Orden de aplicación
 
 Al crear o revisar una pantalla, trabaja en este orden:
