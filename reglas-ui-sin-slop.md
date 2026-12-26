@@ -715,6 +715,16 @@ vez de reinventarlo.
   Una pantalla nueva se construye solo con tokens existentes; si
   necesita uno nuevo, se añade al `DESIGN.md` con su razón, no se
   improvisa en el componente.
+- **Documento vivo:** el `DESIGN.md` se actualiza en el mismo cambio
+  que toca el diseño, no después. Todo rediseño, restyling o ajuste
+  de tokens que se implemente deja el documento reflejando el estado
+  nuevo —valores, razones y qué se descartó— antes de dar el trabajo
+  por entregado. Un `DESIGN.md` obsoleto es peor que no tenerlo: el
+  siguiente agente lo leerá como fuente de verdad y deshará el
+  rediseño volviendo a los valores viejos. Si al trabajar detectas
+  que el documento ya no coincide con la interfaz real, dilo y
+  propón la actualización en ese momento; no sigas construyendo
+  sobre una referencia que sabes que miente.
 
 ## Orden de aplicación
 
