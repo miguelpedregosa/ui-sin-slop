@@ -718,6 +718,79 @@ mandaban borrar.
   del botón: vuelve sin disparar la acción. Respeta
   `prefers-reduced-motion` como el resto del pulido.
 
+## Cuarta parte: 10 reglas más (de «How to unslop your UI, part 3»)
+
+Cuatro de las diez ya estaban cubiertas —color solo con significado,
+un solo botón principal, menos bordes y nunca anidados, alineación
+exacta a la retícula—. Estas seis son las que faltaban:
+
+### 1. No dibujes tus fotos
+
+- **Haz:** si el hueco es para una foto —producto, alojamiento,
+  persona—, pon una foto real o deja el hueco honesto con su
+  estado vacío. La ilustración tiene su sitio: donde ilustra, no
+  donde finge ser una fotografía.
+- **Evita:** degradados, ilustraciones o imágenes generadas
+  ocupando el lugar de la foto que el usuario espera ver para
+  decidir. Se detecta al instante y huele a relleno.
+- **Prueba:** en un listado, todas las tarjetas muestran foto real
+  o ninguna finge tenerla; ninguna mezcla.
+
+### 2. Nunca el icono de destellos
+
+- **Haz:** si una función usa IA, dilo con el verbo —«Resumir»,
+  «Corregir»— y, si hace falta icono, uno que diga qué hace la
+  acción, no que es mágica.
+- **Evita:** el icono de destellos (✨) como marca de «esto es IA»:
+  es el cliché visual de la generación automática y no informa de
+  nada.
+- **Prueba:** busca destellos en la interfaz: cero. Cada botón de
+  IA se entiende por su texto.
+
+### 3. Fechas y números, de una sola manera
+
+- **Haz:** fija un formato único para fechas, horas, moneda y
+  cifras —con la localización del usuario— y aplícalo en toda la
+  interfaz: tablas, tarjetas, correos y notificaciones. La
+  abreviatura («1,4 mil») solo donde el espacio la exija y siempre
+  la misma.
+- **Evita:** mezclar «4 ene 2027» con «12/01/26» y «1.250,00 €» con
+  «980 EUR» y «2310€» en la misma tabla. Cada formato distinto es
+  una microduda para quien lee.
+- **Prueba:** recorre tres pantallas con fechas e importes: mismo
+  formato en las tres, sin excepción.
+
+### 4. Borra las palabras de IA
+
+- **Haz:** escribe el texto de la interfaz y del marketing con
+  verbos y datos concretos: qué hace, cuánto tarda, qué cuesta.
+- **Evita:** la jerga hueca de generación automática —«sin fisuras»,
+  «desbloquea», «sin esfuerzo», «revolucionario», «potencia»,
+  «eleva», «de vanguardia» y sus equivalentes en inglés—: suena a
+  plantilla y no promete nada comprobable.
+- **Prueba:** lee el texto en voz alta y pregunta de cada adjetivo
+  «¿comparado con qué?». Si no hay respuesta, fuera.
+
+### 5. Resalta la fila bajo el cursor
+
+- **Haz:** en listas y tablas clicables, la fila bajo el cursor o
+  con foco de teclado se resalta de forma visible, para que se
+  sepa qué se va a abrir antes de hacer clic.
+- **Evita:** filas que no reaccionan hasta el clic, o el resaltado
+  solo en el texto cuando toda la fila es el objetivo.
+- **Prueba:** recorre la lista con ratón y con tabulador: siempre
+  se ve dónde estás.
+
+### 6. Todas las páginas, el mismo ancho
+
+- **Haz:** el contenedor principal mantiene el mismo ancho y los
+  mismos márgenes en todas las secciones; el contenido se adapta
+  dentro, la retícula no salta al navegar.
+- **Evita:** pestañas que ensanchan o estrechan la página y hacen
+  bailar el contenido de un lado a otro: se lee como descuido.
+- **Prueba:** cambia entre secciones mirando un borde fijo —el
+  menú, el título—: no se mueve ni un píxel.
+
 ## Auditar una interfaz existente antes de tocarla
 
 Las reglas anteriores dicen qué está mal. Esto dice en qué orden se
