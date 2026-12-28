@@ -791,6 +791,83 @@ exacta a la retícula—. Estas seis son las que faltaban:
 - **Prueba:** cambia entre secciones mirando un borde fijo —el
   menú, el título—: no se mueve ni un píxel.
 
+## Quinta parte: 10 reglas más (de «How to unslop your UI, part 4»)
+
+Cuatro de las diez ya estaban cubiertas —errores concretos en vez
+de «¡Ups! Algo salió mal», alinear los números, palabras que el
+cliente conoce y esquinas anidadas coherentes—. Estas seis son las
+que faltaban:
+
+### 1. Que parezca una sola app
+
+- **Haz:** todas las pantallas comparten navegación, espaciados,
+  radios, iconos, tono de texto y comportamiento de los controles.
+  Una pantalla nueva hereda el sistema; no estrena el suyo.
+- **Evita:** cada sección con su propio estilo —una con tarjetas y
+  sombras, otra plana, otra con otra tipografía—: parece pegada de
+  varias plantillas y delata la generación automática.
+- **Prueba:** captura tres pantallas sin el logotipo y ponlas una
+  junto a otra: se reconoce el mismo producto en las tres.
+
+### 2. Sin toast para lo obvio
+
+- **Haz:** deja que el propio control muestre el resultado: el
+  interruptor encendido, la casilla marcada, el elemento en su
+  sitio. Reserva el toast para lo que no se ve —una acción
+  asíncrona que termina, un error, una acción que se puede
+  deshacer—.
+- **Evita:** confirmar con un aviso lo que la pantalla ya dice:
+  «Activado» al mover un interruptor, «Guardado» sobre el campo que
+  acaba de cambiar. Es ruido que hay que esperar a que desaparezca.
+- **Prueba:** activa y desactiva cada control: ninguno genera un
+  aviso que repita su propio estado.
+
+### 3. Sin flechas decorativas en botones
+
+- **Haz:** el botón se entiende por su verbo —«Empezar»,
+  «Descargar», «Ver precios»— y, si lleva icono, que aporte
+  información: qué hace o a dónde lleva.
+- **Evita:** la flecha «→» pegada a cada llamada a la acción por
+  costumbre de plantilla. No dice nada que el texto no diga y
+  todos los botones acaban pareciendo el mismo.
+- **Prueba:** quita las flechas: si ningún botón pierde significado,
+  sobraban todas.
+
+### 4. Sin fondos de cuadrícula
+
+- **Haz:** fondo plano, con el color y el contraste haciendo el
+  trabajo. La rejilla solo donde es una herramienta —un editor, un
+  mapa, una superficie de datos— y ayuda a colocar o a medir.
+- **Evita:** la cuadrícula o la trama de puntos decorativa tras el
+  titular principal: es firma de plantilla generada y no aporta
+  estructura, solo textura.
+- **Prueba:** quita el fondo decorativo: si la pantalla no pierde
+  nada, déjalo quitado.
+
+### 5. Dejar de fundirlo todo al entrar
+
+- **Haz:** el contenido aparece y ya está. Anima solo lo que
+  comunica: un cambio de estado, un elemento nuevo que entra, la
+  continuidad entre dos vistas. Respeta `prefers-reduced-motion`
+  como el resto del pulido.
+- **Evita:** el fundido con subida aplicado a cada título, tarjeta
+  y párrafo al cargar o al hacer scroll: retrasa la lectura, se
+  repite en cada visita y convierte la página en una presentación.
+- **Prueba:** recarga y navega entre secciones: el texto se puede
+  leer al instante, sin esperar a que nada termine de aparecer.
+
+### 6. Numerar solo pasos reales
+
+- **Haz:** números cuando hay un orden que importa y pasos que se
+  completan uno tras otro —un asistente, un proceso, unas
+  instrucciones—, y con el progreso visible si el usuario está
+  dentro del proceso.
+- **Evita:** el «01, 02, 03» decorativo sobre ventajas o
+  características que no son pasos ni tienen orden: finge una
+  estructura que no existe.
+- **Prueba:** quita los números: si no se pierde ningún orden ni
+  ninguna instrucción, no eran pasos.
+
 ## Auditar una interfaz existente antes de tocarla
 
 Las reglas anteriores dicen qué está mal. Esto dice en qué orden se
