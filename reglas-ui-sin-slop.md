@@ -1,30 +1,23 @@
 # Reglas de UI sin slop
 
-Instrucciones para un agente IA de programación al crear o revisar interfaces.
-Primera parte: las 10 reglas de «How to unslop your UI, Part 1» de
-@gkurttech. Segunda parte: las 10 reglas de «How to unslop your UI,
-Part 2», del mismo autor. Tercera parte: los 25 detalles de «25 UI
-details AI won't do by default», el pulido que se aplica cuando la
-pantalla ya funciona. Se fusionan además las reglas de la skill
-`deslop-ui` de gwevans que no duplican las anteriores. El anexo final
-trata de dónde salen los componentes: reutilizar primitivos headless y
-librerías maduras antes que construir desde cero, con la verificación
-que hay que hacer en el momento de usarlo porque los nombres citados
-pueden haber dejado de ser válidos.
+Instrucciones para un agente de programación al crear o revisar
+interfaces de usuario. El documento se organiza en principios
+generales, cinco bloques de reglas, un procedimiento de auditoría de
+interfaces existentes, una sección sobre sistemas de diseño y tokens,
+un orden de aplicación, una lista de verificación y un anexo sobre
+reutilización de componentes. Las referencias de origen de cada
+bloque se recogen en la sección final, «Fuentes».
 
-El autor anuncia una parte 3 («Follow for part 3») y una skill en el
-hilo de la parte 2; su contenido no se recoge aquí porque aún no se ha
-revisado.
-
-Aplícalas por defecto en toda UI nueva y en toda revisión de UI existente.
-Si una regla choca con un requisito explícito del usuario, cumple el
-requisito y señala el choque en una línea; no lo resuelvas en silencio
+Aplíquense por defecto en toda interfaz nueva y en toda revisión de
+una interfaz existente. Si una regla entra en conflicto con un
+requisito explícito del usuario, debe cumplirse el requisito y
+señalarse el conflicto en una línea; no debe resolverse en silencio
 añadiendo más elementos.
 
 ## Principios
 
 - **Borrar antes que añadir.** Ante la duda entre añadir un elemento o no,
-  no lo añadas. Cada texto, tarjeta, badge y filtro debe ganarse su sitio
+  no lo añadas. Cada texto, tarjeta, distintivo y filtro debe justificar su presencia
   respondiendo a una tarea concreta del usuario.
 - **Literal antes que ingenioso.** La interfaz dice lo que es y lo que hace.
   Nada de eslóganes, metáforas ni tono de marketing dentro del producto.
@@ -39,11 +32,11 @@ añadiendo más elementos.
   el mismo componente en toda la pantalla y en las pantallas hermanas.
   Antes de crear un control, busca si ya existe en el proyecto.
 - **Color solo con significado.** Si un color, un punto o un brillo no
-  codifica un estado real, no va.
+  codifica un estado real, no debe incluirse.
 - **Cada dato, una vez.** Un dato repetido en la misma página es texto
   de depuración: se deja donde se actúa sobre él y se borra del resto.
 
-## Primera parte: las 10 reglas
+## Primera parte: diez reglas fundamentales
 
 ### 1. Sin bordes izquierdos de colores decorativos
 
@@ -51,12 +44,12 @@ añadiendo más elementos.
   un borde completo y sutil o un divisor. El color se reserva para estados
   reales y excepciones (regla 6).
 - **Evita:** `border-left` de colores distintos por fila, categoría o
-  elemento «para dar vida». Si cada fila tiene un color, el color no
+  elemento con fines decorativos. Si cada fila tiene un color, el color no
   significa nada.
-- **Señal de slop:** una lista que parece un arcoíris sin que el color
+- **Indicador:** una lista multicolor sin que el color
   codifique ninguna información que el usuario necesite.
 
-### 2. Borra el texto extra
+### 2. Eliminación del texto superfluo
 
 - **Haz:** deja la etiqueta y, solo si aporta un dato nuevo, un dato.
   En formularios, la etiqueta basta; la ayuda solo aparece donde el formato
@@ -75,12 +68,12 @@ añadiendo más elementos.
   que se pueden quitar. Si crear algo exige un formulario largo, usa una
   página o un paso dentro del mismo flujo, no otro modal.
 - **Evita:** abrir un modal desde otro modal («Seleccionar cliente» →
-  «Nuevo cliente» → «Seleccionar dirección»…). Cada nivel entierra el
+  «Nuevo cliente» → «Seleccionar dirección»…). Cada nivel oculta el
   contexto y multiplica las salidas.
-- **Señal de slop:** necesitas recordar en qué modal estabas para saber
+- **Indicador:** necesitas recordar en qué modal estabas para saber
   dónde volverás al cerrar.
 
-### 4. Copy plano y literal
+### 4. Texto plano y literal
 
 - **Haz:** nombra las cosas por lo que son: «Archivos», «Copias de
   seguridad», «Pedidos», «Ajustes». Los botones dicen la acción exacta:
@@ -91,28 +84,28 @@ añadiendo más elementos.
 - **Prueba:** si el texto serviría igual en una landing que en la app,
   no pertenece a la app.
 
-### 5. Critica la UI y borra más
+### 5. Revisión crítica y eliminación
 
 - **Haz:** al terminar una pantalla, haz una pasada de crítica buscando qué
-  sobra, y borra. Quédate con la lista o el contenido principal y la acción
+  sobra, y elimínalo. Debe conservarse la lista o el contenido principal y la acción
   principal.
 - **Evita:** saludos («¡Hola de nuevo!»), tarjetas de métricas decorativas
-  que nadie usa para decidir, filtros que no aportan sobre los datos reales
+  que nadie utiliza para decidir, filtros que no aportan sobre los datos reales
   y metadatos secundarios en cada fila.
 - **Prueba:** por cada bloque, responde «¿qué decisión o acción permite
-  esto?». Si la respuesta es «queda bien» o «rellena», fuera.
+  esto?». Si la respuesta es «queda bien» o «rellena», debe eliminarse.
 - **Orden de borrado:** primero saludos y eslóganes, luego métricas
   decorativas, luego filtros sin uso, luego metadatos secundarios.
 
-### 6. Badges solo para excepciones
+### 6. Distintivos solo para excepciones
 
 - **Haz:** resalta solo lo anómalo o accionable: «Retrasado», «Sin stock»,
   «Pago rechazado». El estado normal se expresa, si hace falta, con texto
   plano en la fila («Entregado el 18 dic», «Llega el 23 dic»).
-- **Evita:** un badge por fila para estados normales («Entregado», «En
-  hora», «Activo»). Si todo lleva badge, ningún badge llama la atención.
-- **Prueba:** en una lista sana, la mayoría de filas no llevan badge. Si
-  todas lo llevan, sobran badges, no faltan.
+- **Evita:** un distintivo por fila para estados normales («Entregado», «En
+  hora», «Activo»). Si todos los elementos llevan distintivo, ninguno destaca.
+- **Prueba:** en una lista correcta, la mayoría de las filas no llevan distintivo.
+  Si todas lo llevan, sobran distintivos.
 
 ### 7. Sin layout shift
 
@@ -144,8 +137,8 @@ añadiendo más elementos.
   checkout, el total va junto al botón de pagar, al final, donde el usuario
   decide.
 - **Evita:** inventar navegación, pasos o colocaciones «originales» para
-  problemas ya resueltos mil veces. La originalidad se gasta en el producto,
-  no en esconder el botón de pagar.
+  problemas ya resueltos en numerosas ocasiones. La originalidad debe
+  reservarse al producto, no a ocultar el botón de pagar.
 - **Prueba:** si tu flujo difiere del patrón habitual, debes poder decir en
   una frase qué gana el usuario con la diferencia. Si no, vuelve al patrón.
 
@@ -155,43 +148,43 @@ añadiendo más elementos.
   aparecer: filas de lista si es una lista, con el mismo número aproximado
   de líneas y la misma disposición. Al llegar los datos, nada cambia de sitio
   (regla 7).
-- **Evita:** bloques genéricos, tarjetas fantasma que no se parecen al
+- **Evita:** bloques genéricos, tarjetas provisionales que no se parecen al
   contenido final y varios skeletons distintos para la misma pantalla.
-- **Prueba:** superpón mentalmente el skeleton y el contenido cargado. Si las
-  siluetas no coinciden, el skeleton está mal.
+- **Prueba:** compárense el skeleton y el contenido cargado. Si las
+  siluetas no coinciden, el skeleton es incorrecto.
 
-## Segunda parte: otras 10 reglas anti-slop
+## Segunda parte: diez reglas adicionales
 
-### 1. Sin resplandores ni degradados (no glows or gradients)
+### 1. Sin resplandores ni degradados
 
 - **Haz:** superficies planas: tarjeta en gris claro o fondo neutro y
   botón principal en negro o en el color sólido del sistema. El color
   solo con significado (regla 1 de la primera parte).
 - **Evita:** degradados morados o azules, resplandores (glow) tras
-  tarjetas y botones y sombras de colores «para dar vida».
-- **Señal de slop:** la pantalla se reconoce como generada por IA antes
-  de leer una sola palabra.
+  tarjetas y botones y sombras de colores con fines decorativos.
+- **Indicador:** la pantalla se reconoce como generada automáticamente antes de
+  leer una sola palabra.
 
-### 2. Los emojis no son iconos (emoji are not icons)
+### 2. Los emojis no son iconos
 
 - **Haz:** en menús y navegación, iconos lineales sencillos de un mismo
   set, mismo trazo y mismo tamaño.
 - **Evita:** emojis como icono de menú, de sección o de acción. Cada
   plataforma los dibuja distinto y rompen la alineación.
 - **Prueba:** mira la columna de iconos: todos parecen de la misma
-  familia o hay un emoji colado.
+  familia o hay un emoji entre ellos.
 
-### 3. Sin puntos de «en directo» falsos (no fake live dots)
+### 3. Sin puntos de «en directo» falsos
 
 - **Haz:** el punto verde solo en lo que está ocurriendo ahora: la
   llamada en curso, con su hora de inicio y su botón de unirse. Es la
   excepción que marca la regla 6 de la primera parte.
 - **Evita:** puntos verdes o pulsantes en elementos futuros, programados
-  o simplemente «activos». Si nada está pasando, nada late.
+  o simplemente «activos». Si nada está ocurriendo, ningún punto debe pulsar.
 - **Prueba:** por cada punto, responde «¿qué está ocurriendo ahora
-  mismo?». Sin respuesta, fuera el punto.
+  mismo?». Sin respuesta, el punto debe eliminarse.
 
-### 4. Sin etiquetas eyebrow (no eyebrow labels)
+### 4. Sin etiquetas eyebrow
 
 - **Haz:** el titular va directo. Si hace falta contexto, va en el
   titular o en una línea de texto plano debajo.
@@ -199,72 +192,70 @@ añadiendo más elementos.
   («• POTTERY, REIMAGINED»), la numeración decorativa «01 / 02» y las
   mayúsculas como adorno.
 - **Prueba:** borra la etiqueta: si el titular se sigue entendiendo, la
-  etiqueta era decoración (regla 2 de la primera parte).
+  etiqueta era decorativa (regla 2 de la primera parte).
 
-### 5. Arregla la barra de desplazamiento (fix your scrollbar)
+### 5. Barra de desplazamiento discreta
 
 - **Haz:** barra fina y discreta, integrada en el diseño, que aparece
   al hacer scroll o al pasar el cursor y no empuja el contenido.
 - **Evita:** la barra gruesa por defecto del sistema con flechas,
   pegada a una interfaz por lo demás cuidada.
-- **Prueba:** haz scroll en la zona principal: la barra se nota solo
-  cuando la necesitas y nada cambia de sitio al aparecer (regla 7 de
-  la primera parte).
+- **Prueba:** haz scroll en la zona principal: la barra se percibe solo cuando se necesita y nada cambia de sitio
+  al aparecer (regla 7 de la primera parte).
 
-### 6. Los botones nombran la acción (buttons name the action)
+### 6. Los botones nombran la acción
 
 Es la regla 4 de la primera parte aplicada a botones; no se repite,
 solo se afina:
 
-- **Haz:** «Enviar invitación», «Crear periodo», «Archivar clase»
-  (en el vídeo: «Send invite», «Create term», «Archive class»).
-- **Evita:** «Enviar», «Aceptar», «Confirmar» («Submit», «OK»,
-  «Confirm») cuando el usuario debe adivinar qué se envía o se confirma.
+- **Haz:** «Enviar invitación», «Crear periodo», «Archivar clase».
+- **Evita:** «Enviar», «Aceptar», «Confirmar» cuando el usuario debe
+  adivinar qué se envía o se confirma.
 - **Prueba:** lee solo los botones de la pantalla: se sabe qué hace
   cada uno sin leer nada más.
 
-### 7. Menos tamaños de fuente (use fewer font sizes)
+### 7. Menos tamaños de fuente
 
 - **Haz:** jerarquía con pocos tamaños de una escala del sistema
   (titular, cuerpo, secundario) y peso o color para el resto.
-- **Evita:** tamaños sueltos por elemento. En el ejemplo del vídeo una
-  página mezclaba 56, 36, 27, 23 y 33 sin sistema.
+- **Evita:** tamaños sueltos por elemento; por ejemplo, una página que
+  mezcle 56, 36, 27, 23 y 33 sin sistema.
 - **Prueba:** lista los tamaños usados en la pantalla: si son más de
-  cuatro o cinco, sobran; cada tamaño debe tener un rol.
+  cuatro o cinco, sobran; cada tamaño debe tener una función definida.
 
-### 8. Sin caracteres raros de adorno (avoid unusual characters)
+### 8. Sin caracteres raros de adorno
 
 - **Haz:** encabezados limpios, solo con el texto del apartado.
 - **Evita:** símbolos raros como icono o adorno (¶, §1, §2 en
   apartados), viñetas exóticas y separadores decorativos.
-- **Señal de slop:** un símbolo que el usuario tiene que descifrar y
-  que no aporta información ni acción.
+- **Indicador:** un símbolo que el usuario debe descifrar y que no aporta
+  información ni acción.
 
-### 9. No inventes cifras (don't invent numbers)
+### 9. Sin cifras inventadas
 
 - **Haz:** solo datos reales y comprobables. Si no hay dato, se quita
   la cifra y queda el mensaje, que suele bastar.
-- **Evita:** estadísticas inventadas de relleno: «12,000+ shops»,
-  «99.9% uptime», «4.9/5 rating» sin fuente ni medición detrás.
-- **Prueba:** por cada cifra, di de dónde sale. Si la respuesta es
-  «quedaba bien», la cifra se borra.
+- **Evita:** estadísticas inventadas de relleno: «12.000+ tiendas»,
+  «99,9 % de disponibilidad», «4,9/5 de valoración» sin fuente ni
+  medición que las respalde.
+- **Prueba:** por cada cifra, di de dónde sale. Si la respuesta es «quedaba bien», la cifra debe eliminarse.
 
-### 10. Reutiliza componentes (reuse components)
+### 10. Reutilización de componentes
 
 - **Haz:** el mismo control para lo mismo en toda la pantalla y en las
   pantallas hermanas. Antes de crear un componente, busca el que ya
-  existe en el proyecto o en la librería que el proyecto ya usa; no
-  escribas un motor nuevo para pintar modales en cada proyecto.
-- **Evita:** tres controles para lo mismo. En el ejemplo del vídeo,
-  ajustes de notificaciones mezclaban interruptor, desplegable
-  «Enabled» y botones On/Off; corregido: todos interruptores.
+  existe en el proyecto o en la librería que el proyecto ya usa; no debe escribirse un motor nuevo para representar modales en cada
+  proyecto.
+- **Evita:** tres controles para lo mismo; por ejemplo, ajustes de
+  notificaciones que mezclen interruptor, desplegable «Activado» y
+  botones Sí/No, en lugar de usar interruptores en todos los casos.
 - **Prueba:** agrupa los controles por función: cada función tiene un
   único tipo de control, con el mismo aspecto y comportamiento.
 
-## Reglas fusionadas de la skill `deslop-ui`
+## Reglas complementarias
 
-Reglas de la skill `deslop-ui` de gwevans que no duplican las dos
-partes anteriores, en el mismo formato.
+Reglas adicionales que complementan las dos partes anteriores sin
+duplicarlas.
 
 ### Texto: una vez, un término, en su sitio
 
@@ -283,7 +274,7 @@ partes anteriores, en el mismo formato.
   dentro de otro); separar con espacio o un divisor antes que con una
   caja. Iconos solo si significan algo, del mismo set (parte 2,
   regla 2).
-- **Evita:** datos de poco valor que nadie usa para actuar
+- **Evita:** datos de escaso valor que nadie utiliza para actuar
   (contadores, marcas de tiempo, KPI y barras de compartir de
   relleno), iconos decorativos y en especial iconos de estrellitas
   para señalar «esto es IA».
@@ -337,21 +328,21 @@ partes anteriores, en el mismo formato.
 - **Prueba:** abre dos pantallas hermanas lado a lado: mismo control,
   mismo término, mismo aspecto.
 
-### Proceso: limpiar el código zombi
+### Proceso: eliminar el código huérfano
 
 - **Haz:** al quitar UI, borra también el código que queda detrás:
   componentes sin uso, estilos huérfanos, textos y traducciones que ya
   no se muestran.
 - **Evita:** dejar el componente «por si acaso» sin renderizar: es
-  slop en el código y el siguiente agente lo resucitará.
+  slop en el código y un agente posterior puede reactivarlo.
 - **Prueba:** busca referencias a lo borrado: no queda ninguna viva.
 
-## Tercera parte: 25 detalles que la IA no hace por defecto
+## Tercera parte: detalles de pulido
 
 Estos detalles son pulido, no estructura. Se aplican **después** de que la
 pantalla ya funciona y ya pasó las reglas anti-slop: sin texto de depuración, sin
 elementos de relleno y con una acción principal clara. Ningún detalle
-justifica añadir texto, badges ni tarjetas que las reglas anteriores
+justifica añadir texto, distintivos ni tarjetas que las reglas anteriores
 mandaban borrar.
 
 - **No todos en todas partes.** Elige los que resuelven un problema real de
@@ -368,7 +359,7 @@ mandaban borrar.
   termine una animación para seguir, la animación estorba: acórtala o
   quítala. Toda animación se puede interrumpir con la siguiente acción.
 
-### 1. Triángulo seguro en submenús (safe triangle)
+### 1. Triángulo seguro en submenús
 
 - **Haz:** al abrir un submenú, define un triángulo invisible entre el
   cursor, la esquina superior y la esquina inferior del submenú. Mientras
@@ -379,7 +370,7 @@ mandaban borrar.
 - **Prueba:** mueve el cursor en diagonal desde el ítem hasta el submenú,
   cruzando otros ítems: el submenú sigue abierto y llegas sin desvíos.
 
-### 2. Mantener pulsado para borrar (hold to delete)
+### 2. Mantener pulsado para borrar
 
 - **Haz:** en acciones destructivas irreversibles, exige mantener pulsado:
   la barra de progreso se llena en unos 2 s y, si se suelta antes, se vacía
@@ -390,27 +381,27 @@ mandaban borrar.
 - **Prueba:** suelta a mitad: no pasa nada y la barra retrocede rápido.
   Mantén hasta el final: se borra una sola vez, sin popup.
 
-### 3. Esquinas concéntricas (concentric corners)
+### 3. Esquinas concéntricas
 
 - **Haz:** cuando un elemento redondeado va dentro de otro con padding,
   radio exterior = radio interior + padding. Así el hueco entre ambos es
   igual en la esquina que en el lado recto.
 - **Evita:** usar el mismo radio dentro y fuera: en la esquina el hueco se
-  estrecha y se nota «casi bien», que es peor que mal.
+  estrecha y se percibe como imprecisa.
 - **Prueba:** mide el hueco en el lado y en la diagonal de la esquina:
   debe ser el mismo.
 
-### 4. Números tabulares (tabular numbers)
+### 4. Números tabulares
 
 - **Haz:** en cifras que cambian (contadores, temporizadores, precios,
   tablas), aplica `font-variant-numeric: tabular-nums` para que todos los
   dígitos ocupen el mismo ancho.
 - **Evita:** cifras proporcionales en valores que se actualizan: cada
-  cambio de dígito desplaza el texto y el número «tiembla».
+  cambio de dígito desplaza el texto y el número oscila visualmente.
 - **Prueba:** deja un contador corriendo: ningún carácter vecino se mueve
   al cambiar los dígitos.
 
-### 5. Menús que nacen del botón (origin-aware menus)
+### 5. Menús que nacen del botón
 
 - **Haz:** el menú o popover crece desde el botón que lo abre:
   `transform-origin` en el punto del botón y escala/opacidad desde ahí.
@@ -420,7 +411,7 @@ mandaban borrar.
 - **Prueba:** al abrir y cerrar, el movimiento apunta al botón; si tapas
   el botón, el origen se sigue adivinando.
 
-### 6. Pulso de confirmación (pulse to confirm)
+### 6. Pulso de confirmación
 
 - **Haz:** cuando una acción cambia algo fuera de la vista inmediata
   (añadir al carrito, guardar en favoritos), da un pequeño pulso al
@@ -431,7 +422,7 @@ mandaban borrar.
 - **Prueba:** pulsa «Añadir» mirando el contador: se nota el cambio sin
   leer nada. El pulso no desplaza a sus vecinos.
 
-### 7. La tarjeta se expande hasta ser la página (expand the element)
+### 7. La tarjeta se expande hasta ser la página
 
 - **Haz:** al abrir el detalle, la tarjeta pulsada se expande y se
   convierte en la página de detalle (transición de elemento compartido,
@@ -442,7 +433,7 @@ mandaban borrar.
 - **Prueba:** sigue la tarjeta con la vista durante la transición: nunca
   la pierdes ni «salta» a otro sitio. Al volver, se encoge a su hueco.
 
-### 8. Intercambio de icono con desenfoque (blurred icon swap)
+### 8. Intercambio de icono con desenfoque
 
 - **Haz:** al cambiar un icono por otro en el mismo sitio (copiar →
   check), desenfoca ligeramente durante el intercambio y enfoca el nuevo:
@@ -450,38 +441,37 @@ mandaban borrar.
 - **Evita:** el reemplazo instantáneo de un glifo por otro, que se lee
   como un parpadeo o un error de render.
 - **Prueba:** copia algo y mira el icono: se entiende el cambio sin
-  sobresalto y el tamaño del botón no varía.
+  discontinuidad perceptible y el tamaño del botón no varía.
 
-### 9. Rebote elástico al final de la lista (rubber band scroll)
+### 9. Rebote elástico al final de la lista
 
 - **Haz:** al llegar al final de una lista o zona con scroll, permite un
   ligero estiramiento elástico que vuelve a su sitio: indica «esto es el
   final».
 - **Evita:** el tope seco sin señal, que se confunde con que la pantalla
-  se ha congelado o no ha cargado más.
+  no responde o no ha cargado más contenido.
 - **Prueba:** sigue haciendo scroll al final: hay resistencia elástica y
   rebote, y ningún contenido queda desplazado al soltar.
 
-### 10. Escenario para el foco (stage the focus)
+### 10. Escenario para el foco
 
 - **Haz:** al abrir un diálogo, oscurece el fondo y encógelo muy
-  ligeramente, como si retrocediera: la mirada va al diálogo sin esfuerzo.
+  ligeramente, como si retrocediera: la atención se dirige al diálogo.
 - **Evita:** el diálogo sobre un fondo intacto y a plena luz, compitiendo
   con todo lo que hay detrás.
 - **Prueba:** abre el diálogo: el fondo se percibe «detrás» y quieto; al
   cerrar, vuelve a su tamaño sin salto.
 
-### 11. Modo oscuro que se expande (dark mode wipe)
+### 11. Modo oscuro que se expande
 
 - **Haz:** el cambio de tema se expande desde el botón que lo activa
   (wipe circular que cubre la pantalla), de modo que se ve qué causó el
   cambio y en qué dirección va.
-- **Evita:** el flash instantáneo de toda la pantalla, que deslumbra y no
-  deja claro si el clic funcionó o la página se recargó.
+- **Evita:** el flash instantáneo de toda la pantalla, que resulta agresivo visualmente y no deja claro si el clic funcionó o la página se recargó.
 - **Prueba:** alterna el tema: la onda nace en el botón y ningún texto
   queda ilegible a mitad de transición.
 
-### 12. Números que ruedan (rolling numbers)
+### 12. Números que ruedan
 
 - **Haz:** al cambiar una cifra, los dígitos ruedan en la dirección del
   cambio (suben si el número sube, bajan si baja), con un indicador breve
@@ -491,7 +481,7 @@ mandaban borrar.
 - **Prueba:** suma y resta: la dirección del rodillo coincide con el signo
   del cambio y el valor final se lee sin esperar.
 
-### 13. Texto que se decodifica (text decode)
+### 13. Texto que se decodifica
 
 - **Haz:** en momentos puntuales de estado («Acceso concedido», un código
   aceptado), el texto nuevo se decodifica letra a letra (efecto scramble)
@@ -502,17 +492,17 @@ mandaban borrar.
 - **Prueba:** el efecto dura menos de un segundo, el texto final es el
   literal y con `prefers-reduced-motion` aparece directamente.
 
-### 14. Elevar al arrastrar (drag lift)
+### 14. Elevar al arrastrar
 
 - **Haz:** al empezar a arrastrar una fila o tarjeta, elévala (sombra y
   escala ligera) y anima al resto haciendo sitio en tiempo real, con el
   hueco visible donde caerá al soltar.
 - **Evita:** arrastrar un elemento plano sin sombra mientras la lista solo
-  se reordena al soltar, a ciegas.
+  se reordena al soltar, sin referencia visual.
 - **Prueba:** arrastra despacio por la lista: siempre sabes qué llevas y
   dónde va a caer; al soltar, nada salta.
 
-### 15. Avatares que se despliegan (avatar fan-out)
+### 15. Avatares que se despliegan
 
 - **Haz:** los avatares solapados de un grupo se despliegan al pasar el
   cursor (o al tocar), separándose y mostrando quién es quién.
@@ -521,7 +511,7 @@ mandaban borrar.
 - **Prueba:** pasa el cursor por la pila: se abre sin empujar el contenido
   vecino y cada avatar se identifica.
 
-### 16. Notificaciones en pila (toast stack)
+### 16. Notificaciones en pila
 
 - **Haz:** los toasts se apilan en una pila compacta (se ve el primero y
   el borde de los demás) y se expanden al pasar el cursor para leerlos o
@@ -532,7 +522,7 @@ mandaban borrar.
 - **Prueba:** dispara tres avisos seguidos: ocupan el sitio de uno, se
   expanden al hover y ninguno tapa la acción principal.
 
-### 17. Acciones tras swipe (swipe actions)
+### 17. Acciones tras swipe
 
 - **Haz:** en listas táctiles, las acciones de fila (archivar, borrar)
   viven tras deslizar la fila, con el color y el icono revelándose al
@@ -544,17 +534,17 @@ mandaban borrar.
   atrás sin ejecutarla. Con teclado o lector de pantalla, la acción
   también existe.
 
-### 18. Check que se dibuja (checkmark draw)
+### 18. Check que se dibuja
 
 - **Haz:** tras el spinner de una operación (pago, envío), el check de
-  éxito se dibuja con el trazo animado: el «hecho» se siente ganado y
-  cierra el flujo.
+  éxito se dibuja con el trazo animado: el «hecho» confirma la finalización y cierra el flujo.
 - **Evita:** que el spinner desaparezca y aparezca un check estático sin
-  transición, o celebrar con confeti y texto lo que el check ya dice.
+  transición, o añadir celebraciones y texto redundantes con lo que el check ya
+  comunica.
 - **Prueba:** completa un pago de prueba: spinner → trazo → estado final
-  legible, sin texto extra de enhorabuena.
+  legible, sin texto adicional de felicitación.
 
-### 19. Profundidad en carruseles (carousel depth)
+### 19. Profundidad en carruseles
 
 - **Haz:** en un carrusel, el tamaño y la opacidad muestran qué tarjeta
   está activa: la central plena, las vecinas algo menores y atenuadas,
@@ -564,7 +554,7 @@ mandaban borrar.
 - **Prueba:** de un vistazo se sabe la tarjeta activa y que hay más a los
   lados; al deslizar, la jerarquía se transfiere sin salto.
 
-### 20. Borrado que se cierra (delete collapse)
+### 20. Borrado que se cierra
 
 - **Haz:** al borrar una fila, primero se desvanece (fade out) y después
   el hueco se cierra animando la altura: la lista se reacomoda suave.
@@ -573,7 +563,7 @@ mandaban borrar.
 - **Prueba:** borra una fila del medio: las de abajo suben animadas y tu
   vista no pierde el sitio. Si hay deshacer, la fila vuelve igual.
 
-### 21. Pestañas que se deslizan (sliding tabs)
+### 21. Pestañas que se deslizan
 
 - **Haz:** el resaltado de la pestaña activa se desliza hasta la siguiente
   al cambiar, siguiendo el dedo o el clic: se ve de dónde viene y a dónde
@@ -583,7 +573,7 @@ mandaban borrar.
 - **Prueba:** cambia de pestaña varias veces: el indicador viaja siempre,
   nunca aparece ya puesto en destino.
 
-### 22. Entrada escalonada (staggered entrance)
+### 22. Entrada escalonada
 
 - **Haz:** al aparecer una pantalla o lista, el contenido entra pieza a
   pieza con retardos pequeños y escalonados (decenas de ms entre
@@ -594,7 +584,7 @@ mandaban borrar.
 - **Prueba:** recarga la vista: la entrada se percibe ordenada y en menos
   de medio segundo todo está usable.
 
-### 23. Like optimista (optimistic like)
+### 23. Like optimista
 
 - **Haz:** muestra el resultado al instante (like puesto, contador +1) y
   sincroniza con el servidor después. Si la petición falla, revierte el
@@ -604,7 +594,7 @@ mandaban borrar.
 - **Prueba:** con red lenta simulada, el like responde al momento; con la
   petición forzada a fallar, vuelve atrás y se entiende por qué.
 
-### 24. Sacudida de error (error shake)
+### 24. Sacudida de error
 
 - **Haz:** ante un código o PIN incorrecto, sacude el campo rápidamente y
   marca el estado de error de forma visible (borde y mensaje literal):
@@ -614,7 +604,7 @@ mandaban borrar.
 - **Prueba:** mete un código mal: la sacudida y el estado se perciben al
   instante; el mensaje dice qué pasó y qué hacer, en una línea.
 
-### 25. Tooltips instantáneos tras el primero (instant tooltips)
+### 25. Tooltips instantáneos tras el primero
 
 - **Haz:** el primer tooltip de una barra espera su retardo habitual; una
   vez mostrado uno, los siguientes de la misma barra aparecen al instante
@@ -625,20 +615,20 @@ mandaban borrar.
 - **Prueba:** espera el primer tooltip y recorre la barra: los demás
   siguen al cursor sin espera; al salir y volver, el retardo regresa.
 
-### Detalles añadidos después (de «17 more UI details», @the_luckforest)
+### Detalles adicionales (26 a 33)
 
-### 26. Errores pacientes (patient error messages)
+### 26. Errores pacientes
 
 - **Haz:** en un formulario, espera a que la persona salga del campo
   (o intente enviar) para mostrar el error. Mientras escribe, el
   campo aún no está mal: está a medias.
-- **Evita:** marcar en rojo y gritar «email no válido» en la segunda
-  letra. El error prematuro castiga por obedecer.
+- **Evita:** marcar en rojo y mostrar «correo no válido» tras la segunda letra.
+  El error prematuro penaliza al usuario mientras cumple la tarea.
 - **Prueba:** escribe un email despacio: ningún error hasta salir
   del campo; al volver y corregirlo, el error desaparece en cuanto
   el valor es válido, sin esperar a salir otra vez.
 
-### 27. Acepta cualquier formato (accept any format)
+### 27. Aceptación de cualquier formato
 
 - **Haz:** en campos con formato —teléfono, tarjeta, IBAN, código—
   acepta espacios, guiones y paréntesis tal como se teclean o se
@@ -647,11 +637,11 @@ mandaban borrar.
   poder revisarlos de un vistazo.
 - **Evita:** rechazar un número correcto por llevar espacios, u
   obligar a teclearlo en el formato exacto que espera el backend.
-  El formato es problema de la máquina, no de la persona.
+  El formato es responsabilidad del sistema, no del usuario.
 - **Prueba:** pega el número con espacios y guiones de un correo:
   entra, se valida y se muestra agrupado sin que hayas tocado nada.
 
-### 28. Estado dentro del botón (status in the button)
+### 28. Estado dentro del botón
 
 - **Haz:** al guardar o enviar, el propio botón muestra el estado:
   «Guardando…», luego «Guardado» un instante, y vuelve a su texto.
@@ -663,68 +653,63 @@ mandaban borrar.
   que muevas la vista; si falla, el botón vuelve y el error se
   explica junto a él.
 
-### 29. Alineación óptica (optical alignment)
+### 29. Alineación óptica
 
-- **Haz:** centra los iconos a ojo, no solo a regla: un triángulo de
+- **Haz:** centra los iconos ópticamente, no solo geométricamente: un triángulo de
   play, una flecha o un icono asimétrico se desplazan uno o dos
   píxeles hasta que *parecen* centrados dentro de su botón o círculo.
 - **Evita:** dar por bueno el centrado matemático cuando el ojo ve
-  el icono caído a un lado. La geometría manda en el código; la
-  percepción manda en la pantalla.
-- **Prueba:** mira el botón sin medir: si tu ojo tropieza, se mueve
-  el icono, no se discute con el ojo.
+  el icono caído a un lado. La geometría rige el código; la percepción rige la pantalla.
+- **Prueba:** mira el botón sin medir: si la percepción detecta desalineación, se ajusta el icono.
 
-### 30. Titulares equilibrados (balanced headlines)
+### 30. Titulares equilibrados
 
 - **Haz:** reparte las líneas de un titular para que ninguna quede
   con una sola palabra huérfana (`text-wrap: balance` donde la
   plataforma lo resuelva). Lo mismo para descripciones cortas
   (`text-wrap: pretty` contra huérfanas al final del párrafo).
 - **Evita:** el titular de tres líneas con «ahora.» solo en la
-  tercera, que se lee como un descuido aunque el texto sea bueno.
+  tercera, que se percibe como un descuido.
 - **Prueba:** estrecha la ventana poco a poco: el titular se
   reparte sin dejar palabras sueltas en ninguna anchura.
 
-### 31. Desvanecido al borde (fade at the edge)
+### 31. Desvanecido al borde
 
 - **Haz:** en listas o carruseles con más contenido fuera de vista,
   desvanece el borde por donde continúa: es la señal de «hay más»
   sin flechas ni texto.
 - **Evita:** cortar la lista a ras con un elemento entero, que se
-  lee como «esto es todo», o añadir un «desliza →» de depuración.
+  lee como «esto es todo», o añadir una indicación textual redundante.
 - **Prueba:** sin tocar nada se entiende que la lista sigue; al
   llegar al final, el desvanecido desaparece.
 
-### 32. Imagen borrosa que se afina (blurry to sharp)
+### 32. Imagen borrosa que se afina
 
 - **Haz:** mientras una imagen carga, muestra su versión borrosa o
   un fondo de su color dominante en el hueco exacto que ocupará, y
-  afínala al llegar. El hueco reservado ya lo pide la regla 7; esto
-  evita además el fogonazo blanco.
-- **Evita:** huecos blancos que parpadean y luego empujan el texto,
-  o spinners sobre cada foto de una galería.
+  afínala al llegar. El hueco reservado ya lo pide la regla 7; esto evita además el destello blanco.
+- **Evita:** huecos blancos transitorios que después desplazan el texto, o
+  indicadores de carga sobre cada foto de una galería.
 - **Prueba:** con red lenta, la página se lee entera con las
   imágenes aún borrosas y nada se mueve cuando se afinan.
 
-### 33. Botón que se hunde (button press)
+### 33. Botón que se hunde
 
 - **Haz:** al pulsar, el botón se encoge ligeramente (escala en
   torno a 0,97) mientras está presionado y vuelve al soltar. Es la
   respuesta física que confirma el toque antes que cualquier
   resultado.
 - **Evita:** botones que no reaccionan hasta que llega la respuesta,
-  que invitan al doble clic, y hundimientos exagerados de juguete.
+  que invitan al doble clic, y hundimientos exagerados.
 - **Prueba:** mantén pulsado: se nota el hundimiento; suelta fuera
   del botón: vuelve sin disparar la acción. Respeta
   `prefers-reduced-motion` como el resto del pulido.
 
-## Cuarta parte: 10 reglas más (de «How to unslop your UI, part 3»)
+## Cuarta parte: seis reglas adicionales
 
-Cuatro de las diez ya estaban cubiertas —color solo con significado,
-un solo botón principal, menos bordes y nunca anidados, alineación
-exacta a la retícula—. Estas seis son las que faltaban:
+Las siguientes reglas complementan los bloques anteriores.
 
-### 1. No dibujes tus fotos
+### 1. Fotografías reales, no ilustraciones sustitutivas
 
 - **Haz:** si el hueco es para una foto —producto, alojamiento,
   persona—, pon una foto real o deja el hueco honesto con su
@@ -732,7 +717,7 @@ exacta a la retícula—. Estas seis son las que faltaban:
   donde finge ser una fotografía.
 - **Evita:** degradados, ilustraciones o imágenes generadas
   ocupando el lugar de la foto que el usuario espera ver para
-  decidir. Se detecta al instante y huele a relleno.
+  decidir. Se detecta de inmediato y se percibe como relleno.
 - **Prueba:** en un listado, todas las tarjetas muestran foto real
   o ninguna finge tenerla; ninguna mezcla.
 
@@ -742,8 +727,8 @@ exacta a la retícula—. Estas seis son las que faltaban:
   «Corregir»— y, si hace falta icono, uno que diga qué hace la
   acción, no que es mágica.
 - **Evita:** el icono de destellos (✨) como marca de «esto es IA»:
-  es el cliché visual de la generación automática y no informa de
-  nada.
+  es un recurso visual asociado a la generación automática y no
+  aporta información.
 - **Prueba:** busca destellos en la interfaz: cero. Cada botón de
   IA se entiende por su texto.
 
@@ -755,48 +740,42 @@ exacta a la retícula—. Estas seis son las que faltaban:
   abreviatura («1,4 mil») solo donde el espacio la exija y siempre
   la misma.
 - **Evita:** mezclar «4 ene 2027» con «12/01/26» y «1.250,00 €» con
-  «980 EUR» y «2310€» en la misma tabla. Cada formato distinto es
-  una microduda para quien lee.
+  «980 EUR» y «2310€» en la misma tabla. Cada formato distinto introduce una duda innecesaria para quien lee.
 - **Prueba:** recorre tres pantallas con fechas e importes: mismo
   formato en las tres, sin excepción.
 
-### 4. Borra las palabras de IA
+### 4. Eliminación del vocabulario genérico de IA
 
 - **Haz:** escribe el texto de la interfaz y del marketing con
   verbos y datos concretos: qué hace, cuánto tarda, qué cuesta.
 - **Evita:** la jerga hueca de generación automática —«sin fisuras»,
   «desbloquea», «sin esfuerzo», «revolucionario», «potencia»,
-  «eleva», «de vanguardia» y sus equivalentes en inglés—: suena a
-  plantilla y no promete nada comprobable.
+  «eleva», «de vanguardia» y sus equivalentes en inglés—: se percibe como texto de plantilla y no afirma nada comprobable.
 - **Prueba:** lee el texto en voz alta y pregunta de cada adjetivo
-  «¿comparado con qué?». Si no hay respuesta, fuera.
+  «¿comparado con qué?». Si no hay respuesta, debe eliminarse.
 
-### 5. Resalta la fila bajo el cursor
+### 5. Resaltado de la fila bajo el cursor
 
 - **Haz:** en listas y tablas clicables, la fila bajo el cursor o
   con foco de teclado se resalta de forma visible, para que se
   sepa qué se va a abrir antes de hacer clic.
 - **Evita:** filas que no reaccionan hasta el clic, o el resaltado
   solo en el texto cuando toda la fila es el objetivo.
-- **Prueba:** recorre la lista con ratón y con tabulador: siempre
-  se ve dónde estás.
+- **Prueba:** recorre la lista con ratón y con tabulador: siempre se identifica la fila actual.
 
 ### 6. Todas las páginas, el mismo ancho
 
 - **Haz:** el contenedor principal mantiene el mismo ancho y los
   mismos márgenes en todas las secciones; el contenido se adapta
   dentro, la retícula no salta al navegar.
-- **Evita:** pestañas que ensanchan o estrechan la página y hacen
-  bailar el contenido de un lado a otro: se lee como descuido.
+- **Evita:** pestañas que ensanchan o estrechan la página y desplazan el contenido de un lado a otro, lo que se percibe como
+  descuido.
 - **Prueba:** cambia entre secciones mirando un borde fijo —el
   menú, el título—: no se mueve ni un píxel.
 
-## Quinta parte: 10 reglas más (de «How to unslop your UI, part 4»)
+## Quinta parte: seis reglas adicionales
 
-Cuatro de las diez ya estaban cubiertas —errores concretos en vez
-de «¡Ups! Algo salió mal», alinear los números, palabras que el
-cliente conoce y esquinas anidadas coherentes—. Estas seis son las
-que faltaban:
+Las siguientes reglas complementan los bloques anteriores.
 
 ### 1. Que parezca una sola app
 
@@ -804,8 +783,8 @@ que faltaban:
   radios, iconos, tono de texto y comportamiento de los controles.
   Una pantalla nueva hereda el sistema; no estrena el suyo.
 - **Evita:** cada sección con su propio estilo —una con tarjetas y
-  sombras, otra plana, otra con otra tipografía—: parece pegada de
-  varias plantillas y delata la generación automática.
+  sombras, otra plana, otra con otra tipografía—: parece compuesta a partir de varias plantillas y evidencia la
+  generación automática.
 - **Prueba:** captura tres pantallas sin el logotipo y ponlas una
   junto a otra: se reconoce el mismo producto en las tres.
 
@@ -818,7 +797,7 @@ que faltaban:
   deshacer—.
 - **Evita:** confirmar con un aviso lo que la pantalla ya dice:
   «Activado» al mover un interruptor, «Guardado» sobre el campo que
-  acaba de cambiar. Es ruido que hay que esperar a que desaparezca.
+  acaba de cambiar. Es ruido visual que obliga a esperar su desaparición.
 - **Prueba:** activa y desactiva cada control: ninguno genera un
   aviso que repita su propio estado.
 
@@ -827,9 +806,8 @@ que faltaban:
 - **Haz:** el botón se entiende por su verbo —«Empezar»,
   «Descargar», «Ver precios»— y, si lleva icono, que aporte
   información: qué hace o a dónde lleva.
-- **Evita:** la flecha «→» pegada a cada llamada a la acción por
-  costumbre de plantilla. No dice nada que el texto no diga y
-  todos los botones acaban pareciendo el mismo.
+- **Evita:** la flecha «→» pegada a cada llamada a la acción por convención de plantilla. No aporta información adicional y
+  uniformiza todos los botones.
 - **Prueba:** quita las flechas: si ningún botón pierde significado,
   sobraban todas.
 
@@ -839,20 +817,20 @@ que faltaban:
   trabajo. La rejilla solo donde es una herramienta —un editor, un
   mapa, una superficie de datos— y ayuda a colocar o a medir.
 - **Evita:** la cuadrícula o la trama de puntos decorativa tras el
-  titular principal: es firma de plantilla generada y no aporta
+  titular principal: es un rasgo característico de las plantillas generadas y no aporta
   estructura, solo textura.
 - **Prueba:** quita el fondo decorativo: si la pantalla no pierde
   nada, déjalo quitado.
 
-### 5. Dejar de fundirlo todo al entrar
+### 5. Sin fundido sistemático al entrar
 
-- **Haz:** el contenido aparece y ya está. Anima solo lo que
+- **Haz:** el contenido aparece directamente. Anima solo lo que
   comunica: un cambio de estado, un elemento nuevo que entra, la
   continuidad entre dos vistas. Respeta `prefers-reduced-motion`
   como el resto del pulido.
 - **Evita:** el fundido con subida aplicado a cada título, tarjeta
   y párrafo al cargar o al hacer scroll: retrasa la lectura, se
-  repite en cada visita y convierte la página en una presentación.
+  repite en cada visita y convierte la página en una secuencia animada.
 - **Prueba:** recarga y navega entre secciones: el texto se puede
   leer al instante, sin esperar a que nada termine de aparecer.
 
@@ -863,17 +841,16 @@ que faltaban:
   instrucciones—, y con el progreso visible si el usuario está
   dentro del proceso.
 - **Evita:** el «01, 02, 03» decorativo sobre ventajas o
-  características que no son pasos ni tienen orden: finge una
-  estructura que no existe.
+  características que no son pasos ni tienen orden: simula una estructura inexistente.
 - **Prueba:** quita los números: si no se pierde ningún orden ni
   ninguna instrucción, no eran pasos.
 
-## Auditar una interfaz existente antes de tocarla
+## Auditoría de una interfaz existente
 
 Las reglas anteriores dicen qué está mal. Esto dice en qué orden se
 arregla una aplicación que ya funciona pero parece generada por IA.
-Pedir «hazla más bonita» sin este proceso produce lo contrario: más
-tarjetas, más degradados, más sombras, más iconos y más texto.
+Solicitar una mejora estética sin este proceso suele producir el
+resultado contrario: más tarjetas, degradados, sombras, iconos y texto.
 
 1. **Inspecciona antes de editar.** Recorre la aplicación entera, no
    solo la pantalla visible: rutas, componentes compartidos, sistema
@@ -881,18 +858,17 @@ tarjetas, más degradados, más sombras, más iconos y más texto.
    móvil y escritorio, con sus estados de carga, vacío, con datos,
    error y deshabilitado. No rediseñes todavía.
 2. **Audita y clasifica el slop.** Lista lo que sobra por tipo:
-   tarjetas innecesarias o anidadas, badges e iconos sin función,
+   tarjetas innecesarias o anidadas, distintivos e iconos sin función,
    degradados/sombras/radios inconsistentes, texto promocional y
-   microcopia genérica, acciones compitiendo, jerarquía débil,
+   microtexto genérico, acciones compitiendo, jerarquía débil,
    espaciado y tipografía sin escala, controles duplicados y patrones
    de dashboard o landing genéricos que no encajan con este producto.
-3. **Define una dirección, no diez.** La personalidad sale del
+3. **Define una única dirección.** La personalidad procede del
    producto, sus usuarios y su contenido —editorial, técnica,
-   minimalista, cálida, densa—, no de la plantilla de moda. Una
+   minimalista, cálida, densa—, no de la plantilla predominante en el momento. Una
    familia tipográfica principal, paleta limitada con el acento
-   reservado a acciones y estados, escala de espaciado única. Que
-   ninguna página parezca diseñada por separado.
-4. **Simplifica la estructura.** Fuera secciones, contenedores y
+   reservado a acciones y estados, escala de espaciado única. Ninguna página debe parecer diseñada por separado.
+4. **Simplifica la estructura.** Elimina secciones, contenedores y
    controles que no ayuden a completar la tarea. Agrupa por
    proximidad, títulos o divisores antes que por tarjetas. Una acción
    principal por vista; las secundarias, a menú o con menos peso.
@@ -901,10 +877,10 @@ tarjetas, más degradados, más sombras, más iconos y más texto.
    tercero se resuelve con tamaño, peso, contraste y posición, no con
    color ni adornos. El contenido es la interfaz; el contenedor no
    compite con él. El espacio en blanco crea estructura, no rellena.
-6. **Si el rediseño es mayor, presenta opciones antes de
+6. **Si el rediseño es de envergadura, presenta opciones antes de
    implementarlo.** Dos o tres direcciones con sus ventajas y
-   contrapartidas, y espera la elección. Las mejoras pequeñas y
-   claramente justificadas sí se hacen sin preguntar. Critica tu
+   contrapartidas, y espera la elección. Las mejoras pequeñas y claramente justificadas pueden aplicarse sin
+   consulta previa. Critica tu
    propio diseño antes de presentarlo y haz una segunda pasada de
    simplificación.
 7. **Implementa sin romper.** Cambios incrementales, corrigiendo los
@@ -918,15 +894,15 @@ tarjetas, más degradados, más sombras, más iconos y más texto.
    contenido necesario. Entrega el resumen de qué se eliminó, qué
    cambió y por qué.
 
-## Una referencia de diseño y tokens, no valores a ojo
+## Referencia de diseño y tokens
 
-Corregir alineaciones, espaciados y botones uno a uno, pantalla a
-pantalla, es perseguir síntomas: sin un sistema detrás, cada página
-nueva vuelve a inventar sus medidas y el agente las rellena a ojo.
-Los grandes sistemas de diseño ya publicaron su criterio —cuadrícula,
-escala de espaciado, alineación, jerarquía tipográfica y de color,
-elevación, espacio en blanco, breakpoints—: úsalo de referencia en
-vez de reinventarlo.
+Corregir alineaciones, espaciados y botones de forma aislada,
+pantalla a pantalla, trata síntomas: sin un sistema subyacente, cada
+página nueva define sus medidas sin criterio común. Los principales
+sistemas de diseño ya han publicado su criterio —cuadrícula, escala
+de espaciado, alineación, jerarquía tipográfica y de color,
+elevación, espacio en blanco y puntos de ruptura—; debe utilizarse
+como referencia en lugar de reinventarlo.
 
 - **Haz:** elige **una** especificación oficial adecuada al tipo de
   producto y úsala como referencia de criterio, no como plantilla
@@ -936,20 +912,20 @@ vez de reinventarlo.
   elegido en un `DESIGN.md` en la raíz del proyecto con los design
   tokens clave —color, espaciado, radios, tipografía, sombras,
   tamaños de componente— y léelo antes de crear o modificar páginas.
-  Es el formato que se está imponiendo para esto (en su época,
-  diciembre de 2026: especificación abierta de Google Labs, aún en
-  alfa, tokens en YAML más prosa que explica cuándo usar cada uno,
-  con CLI para validarlo; el equivalente en diseño de `AGENTS.md`).
+  Es el formato emergente para este fin (en diciembre de 2026:
+  especificación abierta de Google Labs, aún en fase alfa, tokens en
+  YAML acompañados de prosa que explica cuándo usar cada uno y una
+  CLI de validación; el equivalente en diseño de `AGENTS.md`).
   Si el proyecto ya tiene uno, es la fuente de verdad visual: no
   crees otro sistema paralelo en un fichero distinto.
   En un proyecto existente, los tokens salen de su identidad actual
-  y la referencia solo ordena el sistema: no importes la cara de
-  Material ni de Carbon encima de un producto que ya tiene la suya.
+  y la referencia solo ordena el sistema: no debe imponerse el aspecto de Material ni de Carbon sobre un
+  producto que ya tiene identidad propia.
 - **Referencias antes que adjetivos:** antes de diseñar, reúne
   referencias visuales reales por aspecto —movimiento, componentes,
   color, composición— y destila los principios que las hacen parecer
-  diseñadas en vez de generadas, sin copiar ninguna. Pedir «hazlo
-  bonito» produce plantilla; una referencia produce criterio.
+  diseñadas en vez de generadas, sin copiar ninguna. Una instrucción genérica de mejora estética produce resultados de
+  plantilla; una referencia aporta criterio.
   Ejemplos de su época (diciembre de 2026): 60fps.design
   (movimiento), component.gallery (componentes), realtimecolors.com
   (color), shadergradient.co (fondos), bentogrids.com (composición),
@@ -958,11 +934,11 @@ vez de reinventarlo.
   y sustitúyelos por equivalentes vigentes si han cambiado.
 - **Evita:** valores arbitrarios fuera de la escala —un `margin: 13px`
   aquí, un radio de 7px allá, un tamaño de fuente que no está en la
-  escala—. Cada valor suelto es una decisión que nadie tomó y que la
-  siguiente pantalla copiará mal. Tampoco mezcles criterios de
-  varios sistemas a la vez: dos sistemas en conflicto producen
-  exactamente la inconsistencia que se quería evitar. Y no pidas al
-  agente que «lea» seis sistemas completos: elige uno y destílalo.
+  escala—. Cada valor aislado es una decisión no registrada que la siguiente
+  pantalla puede reproducir incorrectamente. Tampoco mezcles criterios de
+  varios sistemas a la vez: dos sistemas en conflicto producen la inconsistencia que se
+  pretende evitar. Tampoco debe intentarse aplicar varios sistemas
+  completos: debe elegirse uno y destilarse.
 - **Prueba:** busca en el código valores de espaciado, radio, fuente
   y sombra que no vengan de los tokens. Si aparecen, o entran en la
   escala con motivo o se corrigen al valor de la escala más cercano.
@@ -973,12 +949,12 @@ vez de reinventarlo.
   que toca el diseño, no después. Todo rediseño, restyling o ajuste
   de tokens que se implemente deja el documento reflejando el estado
   nuevo —valores, razones y qué se descartó— antes de dar el trabajo
-  por entregado. Un `DESIGN.md` obsoleto es peor que no tenerlo: el
-  siguiente agente lo leerá como fuente de verdad y deshará el
-  rediseño volviendo a los valores viejos. Si al trabajar detectas
-  que el documento ya no coincide con la interfaz real, dilo y
-  propón la actualización en ese momento; no sigas construyendo
-  sobre una referencia que sabes que miente.
+  por entregado. Un `DESIGN.md` obsoleto es peor que su ausencia: un agente posterior
+  lo leerá como fuente de verdad y revertirá el rediseño a los
+  valores anteriores. Si durante el trabajo se detecta que el
+  documento ya no coincide con la interfaz real, debe señalarse y
+  proponerse su actualización en ese momento; no debe seguirse
+  construyendo sobre una referencia incorrecta.
 
 ## Orden de aplicación
 
@@ -990,15 +966,15 @@ Al crear o revisar una pantalla, trabaja en este orden:
    uno con comportamiento complejo, primitivos headless antes que
    escribirlo, verificando la dependencia en ese momento.
 2. **Contenido mínimo (parte 1, reglas 5, 2, 4; parte 2, reglas 4, 6, 8, 9):**
-   escribe solo el contenido principal y la acción principal, con copy
+   escribe solo el contenido principal y la acción principal, con texto
    literal, botones que nombran la acción, sin etiquetas eyebrow, sin
    símbolos de adorno y sin cifras inventadas. Cada dato una vez.
-   Critica y borra.
+   Revisa críticamente y elimina lo superfluo.
 3. **Estructura sin trampas (parte 1, reglas 3, 8):** un solo nivel de
    modal, selección y creación en línea, filas completas clicables.
    Proximidad, un elemento dominante y contenido principal sin scroll.
 4. **Señales con significado (parte 1, reglas 1, 6; parte 2, reglas 1, 2, 3, 5, 7):**
-   color, badges y puntos solo para excepciones reales; sin degradados
+   color, distintivos y puntos solo para excepciones reales; sin degradados
    ni resplandores, iconos de un set en vez de emojis, pocos tamaños de
    fuente de una escala y barra de desplazamiento discreta.
 5. **Carga estable (parte 1, reglas 10, 7):** skeleton con la forma final
@@ -1006,12 +982,13 @@ Al crear o revisar una pantalla, trabaja en este orden:
 6. **Pulido (tercera parte):** solo con la pantalla funcionando, añade
    los detalles que resuelvan un problema real de esa pantalla —feedback,
    continuidad, gestos— respetando `prefers-reduced-motion`. Si un detalle
-   exige texto o elementos nuevos para lucirse, no va.
+   exige texto o elementos nuevos sin función, no debe aplicarse.
 
-## Checklist antes de entregar una UI
+## Lista de verificación antes de entregar una interfaz
 
-Recorre la pantalla y responde sí a todo. Un «no» se corrige antes de
-entregar, no se anota como mejora futura.
+Debe recorrerse la pantalla y responderse afirmativamente a cada
+punto. Una respuesta negativa se corrige antes de la entrega; no se
+registra como mejora futura.
 
 - [ ] Ninguna tarjeta o fila lleva borde izquierdo de color decorativo.
 - [ ] Ningún subtítulo repite su etiqueta ni ningún texto explica lo obvio.
@@ -1022,8 +999,8 @@ entregar, no se anota como mejora futura.
       frases de marketing ni saludos decorativos.
 - [ ] No hay métricas, filtros ni metadatos que no sirvan para decidir o
       actuar.
-- [ ] Los badges marcan solo excepciones; el estado normal va en texto plano
-      o no va.
+- [ ] Los distintivos marcan solo excepciones; el estado normal va en texto plano
+      o no debe incluirse.
 - [ ] Con red lenta, nada visible cambia de sitio al cargar imágenes, datos
       o avisos.
 - [ ] Cada fila que lleva a un detalle es clicable entera, con chevron y
@@ -1045,7 +1022,7 @@ entregar, no se anota como mejora futura.
       «Aceptar» o «Confirmar».
 - [ ] Pocos tamaños de fuente, todos de una escala y cada uno con un rol.
 - [ ] Sin caracteres raros de adorno (¶, §) en encabezados ni apartados.
-- [ ] Ninguna cifra inventada: cada estadística tiene fuente real o no va.
+- [ ] Ninguna cifra inventada: cada estadística tiene fuente real o no debe incluirse.
 - [ ] El mismo control para lo mismo en toda la pantalla y en las
       hermanas; ningún componente reinventado si ya existía.
 - [ ] Todo componente con comportamiento complejo sale de reutilizar
@@ -1055,7 +1032,7 @@ entregar, no se anota como mejora futura.
 - [ ] Cada dato aparece una vez por página y cada concepto tiene un
       único término en todas las superficies.
 - [ ] Bordes mínimos y nunca anidados; sin datos, KPI ni contadores que
-      nadie usa para actuar.
+      nadie utiliza para actuar.
 - [ ] Secciones que no aplican ocultas; estados vacíos solo con acción
       real posible.
 - [ ] Cada control junto a lo que cambia, un elemento dominante y el
@@ -1064,9 +1041,10 @@ entregar, no se anota como mejora futura.
       la URL, compartibles y estables al recargar.
 - [ ] Monospace solo para texto de máquina literal; gráficos con líneas
       rectas y marcas cuadradas.
-- [ ] Al borrar UI se borró también su código zombi, sin referencias vivas.
+- [ ] Al eliminar interfaz se eliminó también su código huérfano, sin
+      referencias activas.
 
-Y de la tercera parte, donde apliquen:
+De la tercera parte, donde apliquen:
 
 - [ ] Submenús con triángulo seguro: el cursor en diagonal no los cierra.
 - [ ] Lo destructivo irreversible se mantiene pulsado (2 s) o tiene
@@ -1096,11 +1074,12 @@ Y de la tercera parte, donde apliquen:
 
 ## Anexo: reutilizar antes que construir
 
-Este anexo desarrolla la regla 10 de la segunda parte («reutiliza
-componentes»). No necesitas un motor nuevo para pintar modales en cada
-proyecto: el coste de un componente no está en escribirlo, está en
-mantenerlo, y los casos raros —foco atrapado, escape, scroll lock,
-teclado, lector de pantalla— ya los encontró y resolvió otra gente.
+Este anexo desarrolla la regla 10 de la segunda parte. No es
+necesario desarrollar un motor nuevo para representar modales en cada
+proyecto: el coste principal de un componente no es su escritura,
+sino su mantenimiento, y los casos límite —foco atrapado, tecla de
+escape, bloqueo de desplazamiento, teclado, lector de pantalla— ya
+han sido identificados y resueltos por implementaciones existentes.
 
 ### El principio
 
@@ -1111,10 +1090,11 @@ teclado, lector de pantalla— ya los encontró y resolvió otra gente.
   ya existe resuelto, en este orden: en el propio proyecto, en los
   primitivos headless del framework o en una librería madura y
   especializada.
-- **Evita:** construirlo desde cero porque puedes. Generar 300 líneas
-  cuesta lo mismo que importar el componente, pero cada rueda
-  reinventada es código que habrá que probar, corregir y entender
-  dentro de seis meses, sin la comunidad que ya pulió los bordes.
+- **Evita:** construirlo desde cero por mera posibilidad técnica.
+  Generar el código puede costar lo mismo que importar el componente,
+  pero cada reinvención es código que deberá probarse, corregirse y
+  comprenderse meses después, sin la comunidad que ya resolvió los
+  casos límite.
 - **Prueba:** si escribes uno desde cero, justifícalo en una frase:
   qué no resolvía lo existente. Sin esa frase, se reutiliza.
 
@@ -1124,21 +1104,21 @@ teclado, lector de pantalla— ya los encontró y resolvió otra gente.
   componentes primitivos (headless) que da el funcionamiento —foco,
   teclado, accesibilidad, estados— sin diseño, para adaptar el aspecto
   a cada proyecto. En otro framework, busca el equivalente: primitivos
-  sin opinión visual.
-- **Evita:** librerías con diseño incluido como primera opción. Ahorran
-  tiempo pero imponen su cara, y al final todos los proyectos se
-  parecen a la librería: es otra forma de slop, con buen gusto ajeno.
-  El funcionamiento viene resuelto; el diseño lo decide el proyecto.
+  sin diseño visual impuesto.
+- **Evita:** librerías con diseño incluido como primera opción.
+  Ahorran tiempo, pero imponen su aspecto, y los proyectos acaban
+  pareciéndose a la librería. El funcionamiento viene resuelto; el
+  diseño debe decidirlo el proyecto.
 - **Prueba:** el componente se ve como el resto de tu interfaz, no como
-  la demo de la librería, y la accesibilidad viene de serie en vez de
-  depender de que te acuerdes de cada atributo ARIA.
+  la demo de la librería, y la accesibilidad viene incorporada, en lugar de depender de
+  recordar cada atributo ARIA.
 
 ### Segunda opción: librerías especializadas maduras
 
-Si algo no se puede hacer con los primitivos headless, usa una librería
-especializada madura en vez de construirlo. Como ejemplos conocidos en
-el ecosistema React —lista de un post de @wuyi_ai de diciembre de 2026,
-citada como ejemplos de su época, no como recomendación permanente—:
+Si algo no se puede hacer con los primitivos headless, debe usarse
+una librería especializada madura en vez de construir el componente.
+Ejemplos conocidos en el ecosistema React, citados como ejemplos de
+su época (diciembre de 2026) y no como recomendación permanente:
 
 | Necesidad | Ejemplo de su época | Regla o detalle que resuelve |
 |---|---|---|
@@ -1154,19 +1134,18 @@ citada como ejemplos de su época, no como recomendación permanente—:
 | Posicionamiento de tooltips/popovers | Floating UI | Tercera parte, detalles 5 y 25 (origen y tooltips) |
 
 En otro framework, el equivalente no es el mismo nombre: es la librería
-que resuelva esa misma necesidad con la misma madurez. Lo que se
-reutiliza es la decisión —esto ya está resuelto, no lo escribo—, no el
-paquete concreto.
+que resuelva esa misma necesidad con la misma madurez. Lo que se reutiliza es la decisión de no reescribir lo ya resuelto,
+no el paquete concreto.
 
 ### Movimiento y animación: también se reutiliza
 
 La tercera parte pide detalles de movimiento (origen de la animación,
 números que ruedan, profundidad, toasts). Eso tampoco se escribe
-desde cero: un motor de animación casero acaba en easing a ojo,
-fotogramas perdidos y `prefers-reduced-motion` olvidado. Como
-ejemplos de su época —lista de un post de @maxinspo de diciembre de
-2026, «Make your UI move», citada igual que la anterior: ejemplos,
-no recomendación permanente—:
+desde cero: un motor de animación propio tiende a producir curvas
+de aceleración imprecisas, fotogramas perdidos y omisión de
+`prefers-reduced-motion`. Ejemplos de su época (diciembre de 2026),
+citados igual que los anteriores: ejemplos, no recomendación
+permanente:
 
 | Necesidad | Ejemplo de su época | Nota |
 |---|---|---|
@@ -1177,26 +1156,27 @@ no recomendación permanente—:
 | Animaciones de After Effects en web | Lottie (airbnb/lottie-web) | Para ilustraciones animadas, no para microinteracciones |
 | Canvas interactivo (editores, pizarras) | Konva (konvajs/konva) | Grafos de escena, arrastrar, transformar |
 | Dibujo 2D en web | Two.js (jonobr1/two.js) | API de dibujo agnóstica del renderizador |
-| 3D en HTML con GPU | Lume (lume/lume) | Solo si el proyecto pide 3D de verdad |
+| 3D en HTML con GPU | Lume (lume/lume) | Solo si el proyecto requiere 3D |
 | Componentes para agentes IA | AffectUI (flohoeller/affectui) | Árboles de agente, llamadas a herramientas, aprobaciones |
 | Vídeo generado con código | Remotion skills (remotion-dev/skills), Motion Canvas (motion-canvas/motion-canvas), Manim (ManimCommunity/manim, Python) | No son UI: son para producir vídeo, no para animar pantallas |
 | Codificar GIF | gifenc (mattdesl/gifenc) | Utilidad de exportación, no de interfaz |
 
-Ojo con las listas virales: mezclan librerías de interfaz con
-herramientas de vídeo y utilidades sueltas. Antes de usar un nombre
-de una lista, verifica qué es de verdad y si resuelve tu necesidad
-concreta; que salga en un post de «repos para tu agente» no lo
-convierte en dependencia de UI. Y la regla de la tercera parte sigue
-mandando sobre la librería: el movimiento explica un cambio de
-estado, no decora; con `prefers-reduced-motion` se apaga igual.
+Las listas de repositorios que circulan en redes sociales suelen
+mezclar librerías de interfaz con herramientas de vídeo y utilidades
+sueltas. Antes de usar un nombre procedente de una de esas listas,
+debe verificarse qué es exactamente y si resuelve la necesidad
+concreta; su aparición en una lista no lo convierte en dependencia
+de interfaz. La regla de la tercera parte prevalece sobre la
+librería: el movimiento explica un cambio de estado, no decora; con
+`prefers-reduced-motion` debe desactivarse igualmente.
 
 ### Verificar en el navegador antes de entregar
 
-Las reglas de este fichero no se cumplen leyendo el código: se
-cumplen mirando la pantalla. Un agente que entrega una interfaz sin
-abrirla está adivinando, y la adivinación típica es texto de
-depuración visible, desbordes, botones sin nombre y estados que solo
-existen en el camino feliz.
+El cumplimiento de estas reglas no se verifica leyendo el código,
+sino inspeccionando la pantalla. Entregar una interfaz sin abrirla
+implica trabajar sin verificación visual, con riesgos habituales:
+texto de depuración visible, desbordes, botones sin nombre y estados
+limitados al flujo principal.
 
 - **Haz:** antes de entregar, abre la pantalla en un navegador real
   controlado por el agente, haz captura y comprueba contra este
@@ -1205,34 +1185,37 @@ existen en el camino feliz.
   sin desbordar?, ¿el foco se ve al navegar con teclado?
 - **Ejemplos de su época** (diciembre de 2026, misma cláusula
   atemporal de abajo): Playwright MCP (microsoft/playwright-mcp) para
-  navegar, interactuar y capturar como lo haría una persona; Chrome
+  navegar, interactuar y capturar la interfaz; Chrome
   DevTools MCP (ChromeDevTools/chrome-devtools-mcp) para inspeccionar
   consola, red y rendimiento. Si el proyecto parte de un diseño en
   Figma, un servidor que le pase ese contexto al agente (en su época,
-  GLips/Figma-Context-MCP) evita que se lo invente.
-- **Evita:** dar por buena una pantalla porque compila, porque los
-  tests pasan o porque el código «parece» cumplir la regla. Compilar
-  no es verse bien.
-- **Prueba:** al entregar, di qué pantallas abriste y qué corregiste
-  tras mirarlas. Si no pudiste abrirla, dilo explícitamente en vez
-  de entregar como verificado lo que no se ha visto.
+  GLips/Figma-Context-MCP) evita tener que inferirlo.
+- **Evita:** dar por válida una pantalla porque compila, porque las
+  pruebas pasan o porque el código parece cumplir la regla. La
+  compilación correcta no garantiza una presentación correcta.
+- **Prueba:** al entregar, deben indicarse las pantallas inspeccionadas
+  y las correcciones realizadas tras la inspección. Si no fue posible
+  abrir la interfaz, debe declararse explícitamente en lugar de
+  entregar como verificado lo que no se ha visto.
 
-Y antes de escribir el código, el problema simétrico: el agente
-tiende a generar patrones web antiguos porque es lo que más abunda en
-sus datos de entrenamiento —soluciones heredadas para cosas que la
-plataforma ya resuelve—. Contrástalo con la guía oficial vigente de
-la plataforma y sus objetivos de compatibilidad. En su época
-(diciembre de 2026) eso es Modern Web Guidance, de Chrome for
-Developers: guías revisadas por expertos, Baseline y reglas de
-accesibilidad para agentes de programación, complementaria a
-DevTools. **Si la skill está disponible en tu entorno, úsala**: es
-un must hoy, igual que Playwright MCP para verificar. Si no está,
-instálala o pide que se instale antes de seguir a ciegas, y si no se
-puede, dilo y trabaja con la documentación oficial vigente en vez
-de con lo que recuerdes. La plataforma ya trae resueltos diálogo,
-popover, acordeón o transiciones de vista en muchos casos: antes de
-importar o escribir un componente, comprueba si el navegador ya lo
-hace y si el soporte entra en tu objetivo de compatibilidad.
+Antes de escribir el código existe el problema simétrico: los
+agentes tienden a generar patrones web antiguos, predominantes en
+sus datos de entrenamiento, para necesidades que la plataforma ya
+resuelve. Debe contrastarse la solución con la guía oficial vigente
+de la plataforma y con los objetivos de compatibilidad del proyecto.
+En diciembre de 2026, esa referencia es Modern Web Guidance, de
+Chrome for Developers: guías revisadas por especialistas, información
+de Baseline y reglas de accesibilidad para agentes de programación,
+complementaria a DevTools. **Si la skill está disponible en el
+entorno, debe utilizarse**, al igual que Playwright MCP para la
+verificación. Si no está disponible, debe instalarse o solicitarse su
+instalación antes de continuar sin esa referencia; si no es posible,
+debe declararse y trabajarse con la documentación oficial vigente en
+lugar de con conocimiento recordado. La plataforma ya resuelve, en
+muchos casos, diálogos, popovers, acordeones y transiciones de
+vista: antes de importar o escribir un componente, debe comprobarse
+si el navegador ya ofrece esa capacidad y si su soporte entra en el
+objetivo de compatibilidad.
 
 ### Atemporalidad: los nombres caducan, el criterio no
 
@@ -1251,38 +1234,79 @@ ese momento:
 - **Licencia compatible** con el proyecto, en su versión actual, no en
   la que recuerdas.
 - **Sin avisos de seguridad abiertos** ni cambios de mantenedor
-  sospechosos; un traspaso reciente a manos desconocidas es una señal
-  de alarma, no un detalle.
-- **Nombre y paquete oficiales:** cuidado con el typosquatting y con
-  paquetes que imitan al original; contrasta con la documentación o el
+  sospechosos; un traspaso reciente a responsables desconocidos es una señal de
+  alarma.
+- **Nombre y paquete oficiales:** debe prestarse atención al typosquatting y a los paquetes que imitan
+  al original; contrasta con la documentación o el
   repositorio oficial.
-- **Encaja con la versión del framework** que usa el proyecto, sin
-  obligar a actualizar medio árbol de dependencias para un componente.
+- **Encaja con la versión del framework** que usa el proyecto, sin obligar a actualizar una parte sustancial del árbol de
+  dependencias para un componente.
 
-Si algo no se puede verificar, dilo explícitamente y propón la
+Si algo no puede verificarse, debe declararse explícitamente y
+proponerse la
 alternativa equivalente que sí pase la comprobación, o resuélvelo con
-los primitivos headless. Nunca instales de memoria un nombre que
-«solía ser» la opción buena.
+los primitivos headless. Nunca debe instalarse de memoria un nombre que anteriormente fuera
+la opción recomendada.
 
 ### Reglas de uso
 
-- Una dependencia nueva por necesidad, no por si acaso: entra cuando un
-  componente concreto la exige, no en la plantilla del proyecto.
-- Fija la versión instalada; nada de rangos abiertos que metan un
-  cambio mayor sin que nadie lo decida.
+- Una dependencia nueva por necesidad, no por precaución genérica:
+  se incorpora cuando un componente concreto la exige, no en la
+  plantilla del proyecto.
+- Debe fijarse la versión instalada; no deben usarse rangos abiertos
+  que introduzcan un cambio mayor sin decisión explícita.
 - No mezcles dos librerías para lo mismo en el mismo proyecto: un
   problema, una solución (parte 2, regla 10).
-- Si el proyecto ya tiene un componente para eso, se usa ese aunque la
-  librería sea mejor. La consistencia interna gana a la novedad.
-- Al entregar, di qué reutilizaste y qué verificaste de su estado:
-  mantenimiento, licencia y seguridad, en una línea por dependencia
-  nueva.
+- Si el proyecto ya dispone de un componente para esa función, debe
+  usarse ese aunque la librería ofrezca una alternativa superior. La
+  consistencia interna prevalece sobre la novedad.
+- Al entregar, debe indicarse qué se reutilizó y qué se verificó de
+  su estado —mantenimiento, licencia y seguridad—, en una línea por
+  dependencia nueva.
 
 ## Al entregar
 
-- Resume en dos o tres líneas qué borraste o simplificaste aplicando estas
-  reglas, no solo qué añadiste. Si aplicaste detalles de la tercera parte,
-  di cuáles y qué problema de esa pantalla resuelve cada uno.
-- Si mantienes algo que incumple una regla por requisito del usuario o por
-  una limitación técnica, dilo explícitamente y di qué haría falta para
-  cumplirla.
+- Debe resumirse en dos o tres líneas qué se eliminó o simplificó
+  aplicando estas reglas, no solo qué se añadió. Si se aplicaron
+  detalles de la tercera parte, deben indicarse cuáles y qué problema
+  de esa pantalla resuelve cada uno.
+- Si se mantiene algo que incumple una regla por requisito del usuario
+  o por una limitación técnica, debe declararse explícitamente y
+  explicarse qué sería necesario para cumplirla.
+
+## Fuentes
+
+Origen de cada bloque, a efectos de atribución. La inclusión de una
+fuente no implica que su contenido se reproduzca literalmente: las
+reglas anteriores son una adaptación y síntesis.
+
+- **Primera parte:** @gkurttech, «How to unslop your UI, Part 1»
+  (vídeo, diciembre de 2026).
+- **Segunda parte:** @gkurttech, «How to unslop your UI, Part 2»,
+  https://x.com/gkurttech/status/2136422260567314558
+- **Reglas complementarias:** gwevans, skill `deslop-ui`,
+  https://github.com/gwevans/skills
+- **Tercera parte, detalles 1 a 25:** «25 UI details AI won't do by
+  default» (vídeo, diciembre de 2026).
+- **Tercera parte, detalles 26 a 33:** @the_luckforest, «17 more UI
+  details», https://x.com/the_luckforest/status/2136854435271692576
+- **Cuarta parte:** @gkurttech, «How to unslop your UI, part 3»,
+  https://x.com/gkurttech/status/2137095387035128179/video/1
+- **Quinta parte:** @gkurttech, «How to unslop your UI, part 4»,
+  https://x.com/gkurttech/status/2137453999968153607
+- **Auditoría de una interfaz existente:** @Sujay__Raj, publicación
+  sobre auditoría y rediseño de interfaces con agentes,
+  https://x.com/Sujay__Raj/status/2136447337807429837
+- **Referencia de diseño y tokens:** @python_xxt, publicación sobre
+  sistemas de diseño oficiales y `DESIGN.md`,
+  https://x.com/python_xxt/status/2136673769246830930; y
+  @dariosolenne, publicación sobre referencias visuales por aspecto,
+  https://x.com/dariosolenne/status/2137179611649724521
+- **Anexo, librerías especializadas:** @wuyi_ai, publicación con
+  repositorios de componentes abiertos,
+  https://x.com/wuyi_ai/status/2136383194429640867
+- **Anexo, movimiento y animación:** @maxinspo, «Make your UI move»,
+  https://x.com/maxinspo/status/2136424710351020410
+- **Anexo, verificación y guía de plataforma:** Chrome for
+  Developers (@ChromiumDev), anuncio de Modern Web Guidance 1.0,
+  https://x.com/ChromiumDev/status/2121339675667309047
