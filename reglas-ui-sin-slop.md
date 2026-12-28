@@ -868,6 +868,17 @@ vez de reinventarlo.
   En un proyecto existente, los tokens salen de su identidad actual
   y la referencia solo ordena el sistema: no importes la cara de
   Material ni de Carbon encima de un producto que ya tiene la suya.
+- **Referencias antes que adjetivos:** antes de diseñar, reúne
+  referencias visuales reales por aspecto —movimiento, componentes,
+  color, composición— y destila los principios que las hacen parecer
+  diseñadas en vez de generadas, sin copiar ninguna. Pedir «hazlo
+  bonito» produce plantilla; una referencia produce criterio.
+  Ejemplos de su época (diciembre de 2026): 60fps.design
+  (movimiento), component.gallery (componentes), realtimecolors.com
+  (color), shadergradient.co (fondos), bentogrids.com (composición),
+  footer.design (pies). Son ejemplos, no recomendaciones permanentes:
+  verifica que siguen existiendo y son lo que eran antes de usarlas,
+  y sustitúyelos por equivalentes vigentes si han cambiado.
 - **Evita:** valores arbitrarios fuera de la escala —un `margin: 13px`
   aquí, un radio de 7px allá, un tamaño de fuente que no está en la
   escala—. Cada valor suelto es una decisión que nadie tomó y que la
