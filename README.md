@@ -48,10 +48,15 @@ debe utilizarse la URL raw de un commit o de una etiqueta en lugar de
 - **Cuarta y quinta parte:** doce reglas adicionales sobre
   fotografía, vocabulario, coherencia entre pantallas, avisos,
   fondos, animación de entrada y numeración de pasos.
+- **Método de revisión:** medición con números en vez de inspección
+  a ojo, segunda pasada dedicada solo a borrar, prevalencia de lo que
+  el usuario eligió expresamente y excepciones legítimas indicadas en
+  cada regla.
 - **Auditoría de una interfaz existente:** procedimiento en ocho
   pasos para corregir una aplicación que funciona pero presenta
   aspecto genérico, desde la inspección previa hasta la verificación
-  contra el estado anterior.
+  contra el estado anterior, con búsquedas rápidas en el código para
+  localizar cada vicio.
 - **Referencia de diseño y tokens:** uso de un sistema de diseño
   oficial como referencia de criterio, destilación en un `DESIGN.md`
   mantenido como documento vivo y referencias visuales por aspecto

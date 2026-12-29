@@ -2,8 +2,8 @@
 
 Instrucciones para un agente de programación al crear o revisar
 interfaces de usuario. El documento se organiza en principios
-generales, cinco bloques de reglas, un procedimiento de auditoría de
-interfaces existentes, una sección sobre sistemas de diseño y tokens,
+generales, cinco bloques de reglas, un método de revisión, un
+procedimiento de auditoría de interfaces existentes, una sección sobre sistemas de diseño y tokens,
 un orden de aplicación, una lista de verificación y un anexo sobre
 reutilización de componentes. Las referencias de origen de cada
 bloque se recogen en la sección final, «Fuentes».
@@ -48,6 +48,9 @@ añadiendo más elementos.
   significa nada.
 - **Indicador:** una lista multicolor sin que el color
   codifique ninguna información que el usuario necesite.
+- **Excepción:** el color es el dato o una clave real de identificación
+  —por ejemplo, el color propio de cada calendario— y se aplica con ese
+  significado en toda la interfaz.
 
 ### 2. Eliminación del texto superfluo
 
@@ -60,6 +63,8 @@ añadiendo más elementos.
   necesaria para actuar. Si no la pierde, la línea no vuelve.
 - **Ejemplo:** «Archivos» a secas, no «Archivos — gestiona y organiza todos
   tus archivos desde un solo lugar».
+- **Excepción:** la ayuda responde a un error frecuente y comprobado de
+  ese campo; en ese caso se mantiene, breve y junto al campo.
 
 ### 3. Nunca anides modales
 
@@ -72,6 +77,9 @@ añadiendo más elementos.
   contexto y multiplica las salidas.
 - **Indicador:** necesitas recordar en qué modal estabas para saber
   dónde volverás al cerrar.
+- **Acciones arriesgadas:** dentro del mismo diálogo se resuelven con
+  deshacer o con mantener pulsado (tercera parte, detalle 2), no con un
+  segundo diálogo de confirmación («¿Seguro?»).
 
 ### 4. Texto plano y literal
 
@@ -106,6 +114,9 @@ añadiendo más elementos.
   hora», «Activo»). Si todos los elementos llevan distintivo, ninguno destaca.
 - **Prueba:** en una lista correcta, la mayoría de las filas no llevan distintivo.
   Si todas lo llevan, sobran distintivos.
+- **Excepción:** el estado es precisamente lo que se escanea a diario en
+  esa lista y el distintivo acelera esa lectura; aun así, solo ese estado,
+  no todos.
 
 ### 7. Sin layout shift
 
@@ -118,6 +129,10 @@ añadiendo más elementos.
   el usuario va a pulsarlos.
 - **Prueba:** recarga con red lenta. Si algo que ya se veía cambia de sitio,
   hay layout shift y se corrige reservando espacio, no ocultando la pantalla.
+- **Reserva condicionada:** se reserva el tamaño final solo de lo que
+  seguro va a llegar. De lo que puede no llegar —un aviso condicionado,
+  un elemento opcional— no se reserva espacio: un hueco permanente por
+  algo ausente es otro defecto.
 
 ### 8. Fila completa clicable
 
@@ -152,6 +167,10 @@ añadiendo más elementos.
   contenido final y varios skeletons distintos para la misma pantalla.
 - **Prueba:** compárense el skeleton y el contenido cargado. Si las
   siluetas no coinciden, el skeleton es incorrecto.
+- **Un solo placeholder:** una única representación de carga con la forma
+  del contenido real, sin encadenar spinner, bloques y barras. El estado
+  vacío se muestra solo cuando la carga ha terminado y confirma que no
+  hay datos; nunca antes.
 
 ## Segunda parte: diez reglas adicionales
 
@@ -164,6 +183,8 @@ añadiendo más elementos.
   tarjetas y botones y sombras de colores con fines decorativos.
 - **Indicador:** la pantalla se reconoce como generada automáticamente antes de
   leer una sola palabra.
+- **Excepción:** el degradado funciona como máscara que indica que el
+  contenido continúa y puede desplazarse; es una señal, no decoración.
 
 ### 2. Los emojis no son iconos
 
@@ -173,6 +194,8 @@ añadiendo más elementos.
   plataforma los dibuja distinto y rompen la alineación.
 - **Prueba:** mira la columna de iconos: todos parecen de la misma
   familia o hay un emoji entre ellos.
+- **Excepción:** el emoji lo ha escrito la persona —en su mensaje, su
+  nombre o su contenido—; el contenido del usuario no se reescribe.
 
 ### 3. Sin puntos de «en directo» falsos
 
@@ -213,6 +236,8 @@ solo se afina:
   adivinar qué se envía o se confirma.
 - **Prueba:** lee solo los botones de la pantalla: se sabe qué hace
   cada uno sin leer nada más.
+- **Excepción:** «Cancelar» y «Cerrar» ya nombran su acción; no necesitan
+  objeto.
 
 ### 7. Menos tamaños de fuente
 
@@ -222,6 +247,8 @@ solo se afina:
   mezcle 56, 36, 27, 23 y 33 sin sistema.
 - **Prueba:** lista los tamaños usados en la pantalla: si son más de
   cuatro o cinco, sobran; cada tamaño debe tener una función definida.
+- **Excepción:** los campos de texto en móvil se mantienen en 16 px o
+  más cuando un tamaño menor provocaría zoom automático al enfocarlos.
 
 ### 8. Sin caracteres raros de adorno
 
@@ -230,6 +257,8 @@ solo se afina:
   apartados), viñetas exóticas y separadores decorativos.
 - **Indicador:** un símbolo que el usuario debe descifrar y que no aporta
   información ni acción.
+- **Excepción:** el signo forma parte del dato —un rango («34–36»), un
+  signo menos, una fracción—; se conserva como puntuación, no como adorno.
 
 ### 9. Sin cifras inventadas
 
@@ -251,6 +280,9 @@ solo se afina:
   botones Sí/No, en lugar de usar interruptores en todos los casos.
 - **Prueba:** agrupa los controles por función: cada función tiene un
   único tipo de control, con el mismo aspecto y comportamiento.
+- **Excepción:** controles distintos cuando las opciones difieren de
+  verdad —elegir una entre varias no es activar o desactivar—; la
+  uniformidad es por función, no forzada entre funciones distintas.
 
 ## Reglas complementarias
 
@@ -280,6 +312,8 @@ duplicarlas.
   para señalar «esto es IA».
 - **Prueba:** quita el borde, el dato o el icono: si nadie pierde una
   decisión, no vuelve.
+- **Excepción:** una tabla densa puede necesitar sus líneas para leerse;
+  se conservan las que separan filas o columnas, sin cajas anidadas.
 
 ### Estados vacíos honestos
 
@@ -315,6 +349,9 @@ duplicarlas.
   copiar el enlace.
 - **Prueba:** recarga y comparte el enlace: se ve la misma vista, con
   la misma pestaña y los mismos filtros.
+- **Excepción:** un filtro se mantiene visible cuando es la forma de
+  encontrar las cosas en esa lista; se oculta el que nadie usa, no el que
+  resuelve la búsqueda. Nunca debe incluirse texto privado en la URL.
 
 ### Consistencia: hermanas, monospace y gráficos
 
@@ -720,6 +757,7 @@ Las siguientes reglas complementan los bloques anteriores.
   decidir. Se detecta de inmediato y se percibe como relleno.
 - **Prueba:** en un listado, todas las tarjetas muestran foto real
   o ninguna finge tenerla; ninguna mezcla.
+- **Sin excepción:** nunca debe inventarse la imagen de algo real.
 
 ### 2. Nunca el icono de destellos
 
@@ -743,6 +781,9 @@ Las siguientes reglas complementan los bloques anteriores.
   «980 EUR» y «2310€» en la misma tabla. Cada formato distinto introduce una duda innecesaria para quien lee.
 - **Prueba:** recorre tres pantallas con fechas e importes: mismo
   formato en las tres, sin excepción.
+- **Excepción:** la cita literal conserva su formato original; las cifras
+  que son nombres —un teléfono, un número de pedido— no se alinean ni se
+  reformatean como cantidades.
 
 ### 4. Eliminación del vocabulario genérico de IA
 
@@ -762,6 +803,9 @@ Las siguientes reglas complementan los bloques anteriores.
 - **Evita:** filas que no reaccionan hasta el clic, o el resaltado
   solo en el texto cuando toda la fila es el objetivo.
 - **Prueba:** recorre la lista con ratón y con tabulador: siempre se identifica la fila actual.
+- **Excepción:** el resaltado al pasar el cursor solo en dispositivos que
+  tienen hover (`@media (hover: hover)`); en táctil no debe quedar un
+  resaltado pegado tras tocar.
 
 ### 6. Todas las páginas, el mismo ancho
 
@@ -810,6 +854,9 @@ Las siguientes reglas complementan los bloques anteriores.
   uniformiza todos los botones.
 - **Prueba:** quita las flechas: si ningún botón pierde significado,
   sobraban todas.
+- **Excepción:** el chevron de una fila que abre su detalle y el indicador
+  de enlace que sale de la aplicación informan del destino; no son
+  flechas decorativas.
 
 ### 4. Sin fondos de cuadrícula
 
@@ -833,6 +880,8 @@ Las siguientes reglas complementan los bloques anteriores.
   repite en cada visita y convierte la página en una secuencia animada.
 - **Prueba:** recarga y navega entre secciones: el texto se puede
   leer al instante, sin esperar a que nada termine de aparecer.
+- **Excepción:** el movimiento que responde a una acción de la persona
+  —abrir, cerrar, reordenar— comunica el cambio; no es fundido de entrada.
 
 ### 6. Numerar solo pasos reales
 
@@ -844,6 +893,43 @@ Las siguientes reglas complementan los bloques anteriores.
   características que no son pasos ni tienen orden: simula una estructura inexistente.
 - **Prueba:** quita los números: si no se pierde ningún orden ni
   ninguna instrucción, no eran pasos.
+
+## Método de revisión
+
+Las reglas dicen qué sobra o qué está mal; este método dice cómo se
+comprueba sin aplicarlas a ciegas. Se aplica al revisar una pantalla,
+sola o dentro de la auditoría siguiente.
+
+- **Medir, no mirar a ojo.** La alineación se comprueba con números:
+  se leen las posiciones de los elementos en la página
+  (`getBoundingClientRect`) y se listan bordes izquierdos, bordes
+  derechos, huecos entre vecinos y radios de esquina. La desigualdad
+  aparece entonces como números que deberían coincidir y no coinciden
+  —bordes a 1–8 px unos de otros, huecos sin escala, radios sin
+  relación—, y se corrige hasta diferencia cero, medida, no estimada.
+  Causas habituales de descuadre que deben buscarse: un contenedor
+  vacío que sigue participando en el `gap` de flex o grid, una altura
+  mínima conservada para algo oculto, rellenos sumados de dos padres
+  y extras ópticos como un desplazamiento de 2 px en el texto bajo
+  una imagen.
+- **Segunda pasada solo para borrar.** Con las primeras correcciones
+  aplicadas, se recorre de nuevo la pantalla con una única pregunta
+  por elemento: ¿alguien lo echaría de menos? Lo que nadie echaría de
+  menos se elimina. Borrar va antes que alinear: no se alinea lo que
+  se va a eliminar, y la segunda pasada caza lo que la primera dejó
+  por costumbre. Al borrar texto visible no debe borrarse el nombre
+  accesible de un control.
+- **Lo que el usuario eligió gana.** Si el usuario pidió un color, una
+  fuente, una disposición o una redacción, o los eligió entre
+  opciones, se mantienen y el conflicto con estas reglas se señala en
+  una línea, sin imponer el criterio por encima de su elección. Nunca
+  debe eliminarse información ni funcionalidad solo por limpieza: si
+  una corrección lo exige, se propone antes y se espera la decisión.
+- **Excepciones legítimas.** Varias reglas llevan su excepción
+  indicada («Excepción»): el caso en que el elemento cumple una
+  función real y debe dejarse. La excepción se aplica cuando se da
+  ese caso concreto, no por preferencia estética; si no se da, rige
+  la regla.
 
 ## Auditoría de una interfaz existente
 
@@ -893,6 +979,37 @@ resultado contrario: más tarjetas, degradados, sombras, iconos y texto.
    filtro afectado y confirma que no se ha perdido funcionalidad ni
    contenido necesario. Entrega el resumen de qué se eliminó, qué
    cambió y por qué.
+
+### Búsquedas rápidas en el código
+
+Puntos de partida para localizar cada vicio en el código durante la
+auditoría, no una prueba: cada hallazgo se comprueba en la pantalla
+antes de corregirlo, y la ausencia de hallazgos no demuestra que la
+pantalla esté limpia.
+
+| Vicio buscado | Patrón |
+|---|---|
+| Bordes izquierdos de color | `border-left:`, `border-inline-start`, `border-l-` |
+| Degradados y resplandores | `linear-gradient`, `radial-gradient`, `bg-gradient`, `background-clip: text`, `blur-3xl` |
+| Fondos de cuadrícula | `background-size` junto a un degradado con `1px, transparent 1px` |
+| Beige y aspecto por defecto | `#F4F1EA`, `#FAF7F2`, `#D97757`, serif solo en titulares, `Inter`, `lucide` |
+| Demasiados tamaños | cada `font-size` distinto, y contarlos |
+| Radios sin relación | cada `border-radius` distinto, `rounded-`, comparando padre e hijo |
+| Mayúsculas de adorno | `text-transform: uppercase`, `letter-spacing: .1em`, `tracking-wide` |
+| Caracteres como iconos | `✓ ✕ × ★ → ✨ •` en el marcado o en las cadenas |
+| Separadores decorativos | `·`, `•` o `\|` y `/` con espacios en cadenas, `.join(' · ')` |
+| Pasos falsos | `01`, `02`, `padStart(2` junto a un índice |
+| Botones vagos | `>Enviar<`, `>Aceptar<`, `>Confirmar<`, `'Enviar'` |
+| Errores vagos | `Algo salió mal`, `Ups`, `inténtalo de nuevo más tarde` |
+| Saludos | `Buenos días`, `Hola de nuevo`, `Bienvenido` |
+| Avisos innecesarios | `toast.success(`, `¡Éxito!`, `correctamente` |
+| Fundidos de entrada | `whileInView`, `IntersectionObserver`, `data-aos`, `fade-in-up` |
+| Cifras sueltas | importes en tablas sin `tabular-nums` ni alineación a la derecha |
+| Diálogos apilados | cada sitio que abre un diálogo, y qué puede estar ya abierto ahí |
+| Sin hover | elementos clicables sin regla `:hover` dentro de `@media (hover: hover)` |
+| Filtros que se pierden | estado de filtros que nunca llega a `URLSearchParams`, `history.replaceState` ni al router |
+| Unidades mezcladas | `yd` y `yardas`, `min` y `minutos`, opciones de `toLocaleDateString` que difieren entre pantallas |
+
 
 ## Referencia de diseño y tokens
 
@@ -1043,6 +1160,12 @@ registra como mejora futura.
       rectas y marcas cuadradas.
 - [ ] Al eliminar interfaz se eliminó también su código huérfano, sin
       referencias activas.
+- [ ] La alineación se midió con números (bordes, huecos y radios), no
+      a ojo, y las diferencias que debían ser cero lo son.
+- [ ] Se hizo una segunda pasada solo para borrar, y lo que nadie
+      echaría de menos ya no está.
+- [ ] Lo que el usuario eligió expresamente se mantiene, con el
+      conflicto señalado si lo hay; nada se eliminó solo por limpieza.
 
 De la tercera parte, donde apliquen:
 
@@ -1294,6 +1417,8 @@ reglas anteriores son una adaptación y síntesis.
   https://x.com/gkurttech/status/2137095387035128179/video/1
 - **Quinta parte:** @gkurttech, «How to unslop your UI, part 4»,
   https://x.com/gkurttech/status/2137453999968153607
+- **Método de revisión, excepciones y búsquedas rápidas:** @Una,
+  skill `unslop-ui`, https://github.com/una/unslop-ui
 - **Auditoría de una interfaz existente:** @Sujay__Raj, publicación
   sobre auditoría y rediseño de interfaces con agentes,
   https://x.com/Sujay__Raj/status/2136447337807429837
