@@ -2,7 +2,7 @@
 
 Instrucciones para un agente de programación al crear o revisar
 interfaces de usuario. El documento se organiza en principios
-generales, cinco bloques de reglas, un procedimiento de auditoría de
+generales, seis bloques de reglas, un procedimiento de auditoría de
 interfaces existentes, una sección sobre sistemas de diseño y tokens,
 un orden de aplicación, una lista de verificación y un anexo sobre
 reutilización de componentes. Las referencias de origen de cada
@@ -845,6 +845,69 @@ Las siguientes reglas complementan los bloques anteriores.
 - **Prueba:** quita los números: si no se pierde ningún orden ni
   ninguna instrucción, no eran pasos.
 
+## Sexta parte: cinco reglas adicionales
+
+Las siguientes reglas complementan los bloques anteriores.
+
+### 1. Sin fondos beige genéricos
+
+- **Haz:** el fondo sale de la identidad del producto: blanco, un
+  gris neutro o el color que el sistema de diseño defina, con el
+  contraste haciendo el trabajo. Un tono cálido solo si la identidad
+  lo justifica y se aplica con criterio en todo el producto.
+- **Evita:** la página beige o crema por defecto, sin relación con la
+  marca: es un rasgo característico de las plantillas generadas,
+  igual que la cuadrícula de fondo, y no aporta estructura ni
+  significado.
+- **Prueba:** sustituye el fondo por blanco: si la pantalla no pierde
+  identidad ni legibilidad, el beige era decoración de plantilla.
+
+### 2. Sin caracteres separadores decorativos
+
+- **Haz:** los datos se separan con espacio, alineación y estructura:
+  columnas, filas y agrupación por proximidad. Cada dato ocupa su
+  sitio y se lee sin signos intermedios.
+- **Evita:** los caracteres «•», «|» o «—» intercalados entre datos
+  como recurso de composición. No separan mejor que el espacio,
+  ensucian la lectura y evidencian la generación automática.
+- **Prueba:** retira los separadores y ajusta el espaciado: si cada
+  dato sigue distinguiéndose, los caracteres sobraban.
+
+### 3. Sin saludo de bienvenida
+
+- **Haz:** la pantalla empieza por su contenido y su acción
+  principal. El nombre del usuario solo donde identifica la cuenta o
+  confirma una acción, no como encabezado.
+- **Evita:** el «¡Hola, usuario!» y las cabeceras de bienvenida que
+  ocupan la primera línea sin aportar información: desplazan el
+  contenido útil y se repiten en cada visita.
+- **Prueba:** elimina el saludo: si la pantalla no pierde ninguna
+  información, no debe volver.
+
+### 4. Tipografía e iconografía propias, no las de serie
+
+- **Haz:** la tipografía y el conjunto de iconos se eligen según la
+  identidad del producto y se aplican con coherencia en todas las
+  pantallas, con los pesos y tamaños de la escala definida.
+- **Evita:** la fuente y los iconos que la plantilla o el kit de
+  componentes traen por defecto, sin decisión alguna: son la firma
+  más reconocible de la generación automática y hacen que productos
+  distintos parezcan el mismo.
+- **Prueba:** compara la pantalla con la de otro producto construido
+  con la misma plantilla: si solo cambia el logotipo, la tipografía
+  y la iconografía son las de serie.
+
+### 5. Logotipos sin nombre redundante
+
+- **Haz:** en filas de marcas, integraciones o clientes, el logotipo
+  se presenta solo, con tamaño y tratamiento uniformes y texto
+  alternativo para quien no lo ve.
+- **Evita:** el nombre de la marca escrito junto a su logotipo: repite
+  el mismo dato dos veces, desordena la fila con longitudes dispares
+  y convierte un elemento de reconocimiento en texto.
+- **Prueba:** retira los nombres: si cada marca sigue reconociéndose
+  por su logotipo, el texto era redundante.
+
 ## Auditoría de una interfaz existente
 
 Las reglas anteriores dicen qué está mal. Esto dice en qué orden se
@@ -1012,8 +1075,12 @@ registra como mejora futura.
       botón primario relleno.
 - [ ] Sin degradados ni resplandores; superficies planas y color solo
       con significado.
+- [ ] Sin fondo beige o crema genérico ajeno a la identidad del
+      producto.
 - [ ] Iconos lineales de un mismo set en menús y navegación; ningún
       emoji hace de icono ni hay estrellitas de «IA».
+- [ ] Tipografía e iconografía elegidas para el producto, no las que
+      la plantilla trae por defecto.
 - [ ] Puntos de «en directo» solo en lo que está ocurriendo ahora.
 - [ ] Sin etiquetas eyebrow, numeración decorativa ni mayúsculas de
       adorno sobre los titulares.
@@ -1022,6 +1089,10 @@ registra como mejora futura.
       «Aceptar» o «Confirmar».
 - [ ] Pocos tamaños de fuente, todos de una escala y cada uno con un rol.
 - [ ] Sin caracteres raros de adorno (¶, §) en encabezados ni apartados.
+- [ ] Sin caracteres separadores decorativos («•», «|», «—») entre
+      datos; separan el espacio y la estructura.
+- [ ] Logotipos de marcas e integraciones sin el nombre repetido al
+      lado.
 - [ ] Ninguna cifra inventada: cada estadística tiene fuente real o no debe incluirse.
 - [ ] El mismo control para lo mismo en toda la pantalla y en las
       hermanas; ningún componente reinventado si ya existía.
@@ -1294,6 +1365,8 @@ reglas anteriores son una adaptación y síntesis.
   https://x.com/gkurttech/status/2137095387035128179/video/1
 - **Quinta parte:** @gkurttech, «How to unslop your UI, part 4»,
   https://x.com/gkurttech/status/2137453999968153607
+- **Sexta parte:** @gkurttech, «How to unslop your UI, part 5»,
+  https://x.com/gkurttech/status/2137800281685471526
 - **Auditoría de una interfaz existente:** @Sujay__Raj, publicación
   sobre auditoría y rediseño de interfaces con agentes,
   https://x.com/Sujay__Raj/status/2136447337807429837
