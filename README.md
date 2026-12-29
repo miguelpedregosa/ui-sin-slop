@@ -45,9 +45,11 @@ debe utilizarse la URL raw de un commit o de una etiqueta en lugar de
   huérfano.
 - **Tercera parte:** 33 detalles de pulido, aplicables cuando la
   pantalla ya funciona y está libre de elementos superfluos.
-- **Cuarta y quinta parte:** doce reglas adicionales sobre
-  fotografía, vocabulario, coherencia entre pantallas, avisos,
-  fondos, animación de entrada y numeración de pasos.
+- **Cuarta, quinta y sexta parte:** diecisiete reglas adicionales
+  sobre fotografía, vocabulario, coherencia entre pantallas, avisos,
+  fondos, animación de entrada, numeración de pasos, caracteres
+  separadores, saludos de bienvenida, tipografía e iconografía por
+  defecto y logotipos sin nombre redundante.
 - **Auditoría de una interfaz existente:** procedimiento en ocho
   pasos para corregir una aplicación que funciona pero presenta
   aspecto genérico, desde la inspección previa hasta la verificación
